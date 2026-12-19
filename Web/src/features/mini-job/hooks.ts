@@ -6,10 +6,12 @@ import { miniJobApi } from "./api";
 import { CreateMiniJobPayload, ClaimJobResult } from "./types";
 import { MiniJob } from "@/types";
 
+const EMPTY_JOBS: MiniJob[] = [];
+
 export function useMiniJobs(params?: { status?: string; isDisabilityFriendly?: boolean }) {
   return useApiQuery<MiniJob[]>("/mini-jobs", {
     params,
-    fallbackData: [],
+    fallbackData: EMPTY_JOBS,
   });
 }
 

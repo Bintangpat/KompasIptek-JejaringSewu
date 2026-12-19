@@ -21,6 +21,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { SpkRadarChart } from "@/components/charts/spk-radar-chart";
+import { useApiQuery } from "@/hooks/use-api-query";
+import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import {
   Radar,
@@ -31,6 +33,25 @@ import {
   AlertTriangle,
   HelpCircle,
 } from "lucide-react";
+
+const FALLBACK_APPLICANTS = [
+  {
+    name: "Pak Slamet Riyadi (Petani & Kurir)",
+    scores: { jastip: 85, miniJob: 92, hasilBumi: 88, selfiePoW: 95, inklusi: 87 },
+  },
+  {
+    name: "Mbah Suroto (Pekerja Disabilitas)",
+    scores: { jastip: 70, miniJob: 98, hasilBumi: 75, selfiePoW: 96, inklusi: 100 },
+  },
+  {
+    name: "Ibu Siti Rohmah (Pengrajin Tempe)",
+    scores: { jastip: 80, miniJob: 72, hasilBumi: 80, selfiePoW: 78, inklusi: 75 },
+  },
+  {
+    name: "Budi Santoso (Buruh Harian)",
+    scores: { jastip: 55, miniJob: 60, hasilBumi: 68, selfiePoW: 65, inklusi: 60 },
+  },
+];
 
 export default function SpkRadarPage() {
   const [wJastip, setWJastip] = useState(20);
@@ -52,24 +73,14 @@ export default function SpkRadarPage() {
     });
   };
 
-  const sampleApplicants = [
+  const { data: rawApplicants, isLoading } = useApiQuery<typeof FALLBACK_APPLICANTS>(
+    "/authority/bapperida/spk-radar",
     {
-      name: "Pak Slamet Riyadi (Petani & Kurir)",
-      scores: { jastip: 85, miniJob: 92, hasilBumi: 88, selfiePoW: 95, inklusi: 87 },
-    },
-    {
-      name: "Mbah Suroto (Pekerja Disabilitas)",
-      scores: { jastip: 70, miniJob: 98, hasilBumi: 75, selfiePoW: 96, inklusi: 100 },
-    },
-    {
-      name: "Ibu Siti Rohmah (Pengrajin Tempe)",
-      scores: { jastip: 80, miniJob: 72, hasilBumi: 80, selfiePoW: 78, inklusi: 75 },
-    },
-    {
-      name: "Budi Santoso (Buruh Harian)",
-      scores: { jastip: 55, miniJob: 60, hasilBumi: 68, selfiePoW: 65, inklusi: 60 },
-    },
-  ];
+      fallbackData: FALLBACK_APPLICANTS,
+    }
+  );
+
+  const sampleApplicants = Array.isArray(rawApplicants) ? rawApplicants : FALLBACK_APPLICANTS;
 
   const calculateSimulatedScore = (scores: {
     jastip: number;
@@ -221,44 +232,54 @@ export default function SpkRadarPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {sampleApplicants.map((applicant) => {
-                    const simScore = calculateSimulatedScore(applicant.scores);
-                    const isGradeA = simScore >= 85;
-                    const isGradeB = simScore >= 70 && simScore < 85;
-
-                    return (
-                      <TableRow key={applicant.name}>
-                        <TableCell className="text-xs font-semibold text-foreground">
-                          {applicant.name}
-                        </TableCell>
-                        <TableCell className="text-xs font-mono">{applicant.scores.miniJob}</TableCell>
-                        <TableCell className="text-xs font-mono">{applicant.scores.jastip}</TableCell>
-                        <TableCell className="text-xs font-mono">{applicant.scores.hasilBumi}</TableCell>
-                        <TableCell className="text-xs font-mono">{applicant.scores.selfiePoW}</TableCell>
-                        <TableCell className="text-xs font-mono">{applicant.scores.inklusi}</TableCell>
-                        <TableCell className="text-xs font-mono font-bold text-foreground">
-                          {simScore.toFixed(1)} Pts
-                        </TableCell>
-                        <TableCell className="text-xs text-right">
-                          {isGradeA && (
-                            <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
-                              Grade A (Rp1.5M)
-                            </Badge>
-                          )}
-                          {isGradeB && (
-                            <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
-                              Grade B (Binaan)
-                            </Badge>
-                          )}
-                          {!isGradeA && !isGradeB && (
-                            <Badge className="bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30 text-[10px]">
-                              Grade C
-                            </Badge>
-                          )}
+                  {isLoading ? (
+                    Array.from({ length: 4 }).map((_, idx) => (
+                      <TableRow key={idx}>
+                        <TableCell colSpan={8}>
+                          <Skeleton className="h-8 w-full rounded-md" />
                         </TableCell>
                       </TableRow>
-                    );
-                  })}
+                    ))
+                  ) : (
+                    sampleApplicants.map((applicant) => {
+                      const simScore = calculateSimulatedScore(applicant.scores);
+                      const isGradeA = simScore >= 85;
+                      const isGradeB = simScore >= 70 && simScore < 85;
+
+                      return (
+                        <TableRow key={applicant.name}>
+                          <TableCell className="text-xs font-semibold text-foreground">
+                            {applicant.name}
+                          </TableCell>
+                          <TableCell className="text-xs font-mono">{applicant.scores.miniJob}</TableCell>
+                          <TableCell className="text-xs font-mono">{applicant.scores.jastip}</TableCell>
+                          <TableCell className="text-xs font-mono">{applicant.scores.hasilBumi}</TableCell>
+                          <TableCell className="text-xs font-mono">{applicant.scores.selfiePoW}</TableCell>
+                          <TableCell className="text-xs font-mono">{applicant.scores.inklusi}</TableCell>
+                          <TableCell className="text-xs font-mono font-bold text-foreground">
+                            {simScore.toFixed(1)} Pts
+                          </TableCell>
+                          <TableCell className="text-xs text-right">
+                            {isGradeA && (
+                              <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
+                                Grade A (Rp1.5M)
+                              </Badge>
+                            )}
+                            {isGradeB && (
+                              <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
+                                Grade B (Binaan)
+                              </Badge>
+                            )}
+                            {!isGradeA && !isGradeB && (
+                              <Badge className="bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30 text-[10px]">
+                                Grade C
+                              </Badge>
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })
+                  )}
                 </TableBody>
               </Table>
             </div>

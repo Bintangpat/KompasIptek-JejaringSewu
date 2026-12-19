@@ -23,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogContent,
@@ -106,7 +107,7 @@ const INITIAL_LOANS: LoanItem[] = [
 
 export default function DisbursementPage() {
   const { activePekon } = useAuth();
-  const { data: activeLoansData, refetch: refetchActiveLoans } = useActiveLoans({ pekonId: activePekon.id });
+  const { data: activeLoansData, isLoading, refetch: refetchActiveLoans } = useActiveLoans({ pekonId: activePekon.id });
   const { disburseLoan, repayLoan, isDisbursing, isRepaying } = useCreditScoringActions();
   const [loans, setLoans] = useState<LoanItem[]>(INITIAL_LOANS);
   const [filterStatus, setFilterStatus] = useState<string>("ALL");
@@ -281,70 +282,86 @@ export default function DisbursementPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredLoans.map((loan) => (
-                    <TableRow key={loan.id}>
-                      <TableCell className="font-mono text-xs font-semibold">{loan.id}</TableCell>
-                      <TableCell className="text-xs font-medium text-foreground">{loan.wargaName}</TableCell>
-                      <TableCell className="text-xs font-semibold">{formatRupiah(loan.plafon)}</TableCell>
-                      <TableCell className="text-xs font-mono text-foreground">{formatRupiah(loan.sisaPokok)}</TableCell>
-                      <TableCell className="text-xs">
-                        <div className="flex items-center gap-2">
-                          <Progress value={loan.repaymentProgress} className="w-16 h-2" />
-                          <span className="text-[11px] font-mono">{loan.repaymentProgress}%</span>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-xs font-mono text-muted-foreground">{loan.dueDate}</TableCell>
-                      <TableCell className="text-xs">
-                        {loan.status === "APPROVED_WAITING_DISBURSE" && (
-                          <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
-                            Menunggu Pencairan
-                          </Badge>
-                        )}
-                        {loan.status === "ACTIVE" && (
-                          <Badge className="bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30 text-[10px]">
-                            Aktif Berjalan
-                          </Badge>
-                        )}
-                        {loan.status === "SETTLED" && (
-                          <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
-                            Lunas Sempurna
-                          </Badge>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-xs text-right">
-                        {loan.status === "APPROVED_WAITING_DISBURSE" && (
-                          <Button
-                            size="sm"
-                            className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white gap-1"
-                            onClick={() => handleDisburse(loan)}
-                          >
-                            <Banknote className="h-3.5 w-3.5" />
-                            <span>Cairkan Modal</span>
-                          </Button>
-                        )}
-                        {loan.status === "ACTIVE" && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-8 text-xs gap-1 border-primary/40 text-primary hover:bg-primary/10"
-                            onClick={() => {
-                              setSelectedLoan(loan);
-                              setPaymentModalOpen(true);
-                            }}
-                          >
-                            <Receipt className="h-3.5 w-3.5" />
-                            <span>Catat Angsuran</span>
-                          </Button>
-                        )}
-                        {loan.status === "SETTLED" && (
-                          <span className="text-[11px] text-muted-foreground flex items-center justify-end gap-1">
-                            <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-                            Terselesaikan
-                          </span>
-                        )}
+                  {isLoading ? (
+                    Array.from({ length: 4 }).map((_, idx) => (
+                      <TableRow key={idx}>
+                        <TableCell colSpan={8}>
+                          <Skeleton className="h-8 w-full rounded-md" />
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : filteredLoans.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={8} className="text-center py-6 text-muted-foreground text-xs">
+                        Tidak ada catatan penyaluran modal pada filter ini.
                       </TableCell>
                     </TableRow>
-                  ))}
+                  ) : (
+                    filteredLoans.map((loan) => (
+                      <TableRow key={loan.id}>
+                        <TableCell className="font-mono text-xs font-semibold">{loan.id}</TableCell>
+                        <TableCell className="text-xs font-medium text-foreground">{loan.wargaName}</TableCell>
+                        <TableCell className="text-xs font-semibold">{formatRupiah(loan.plafon)}</TableCell>
+                        <TableCell className="text-xs font-mono text-foreground">{formatRupiah(loan.sisaPokok)}</TableCell>
+                        <TableCell className="text-xs">
+                          <div className="flex items-center gap-2">
+                            <Progress value={loan.repaymentProgress} className="w-16 h-2" />
+                            <span className="text-[11px] font-mono">{loan.repaymentProgress}%</span>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-xs font-mono text-muted-foreground">{loan.dueDate}</TableCell>
+                        <TableCell className="text-xs">
+                          {loan.status === "APPROVED_WAITING_DISBURSE" && (
+                            <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
+                              Menunggu Pencairan
+                            </Badge>
+                          )}
+                          {loan.status === "ACTIVE" && (
+                            <Badge className="bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30 text-[10px]">
+                              Aktif Berjalan
+                            </Badge>
+                          )}
+                          {loan.status === "SETTLED" && (
+                            <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
+                              Lunas Sempurna
+                            </Badge>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-xs text-right">
+                          {loan.status === "APPROVED_WAITING_DISBURSE" && (
+                            <Button
+                              size="sm"
+                              className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white gap-1"
+                              onClick={() => handleDisburse(loan)}
+                            >
+                              <Banknote className="h-3.5 w-3.5" />
+                              <span>Cairkan Modal</span>
+                            </Button>
+                          )}
+                          {loan.status === "ACTIVE" && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="h-8 text-xs gap-1 border-primary/40 text-primary hover:bg-primary/10"
+                              onClick={() => {
+                                setSelectedLoan(loan);
+                                setPaymentModalOpen(true);
+                              }}
+                            >
+                              <Receipt className="h-3.5 w-3.5" />
+                              <span>Catat Angsuran</span>
+                            </Button>
+                          )}
+                          {loan.status === "SETTLED" && (
+                            <span className="text-[11px] text-muted-foreground flex items-center justify-end gap-1">
+                              <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                              Terselesaikan
+                            </span>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
                 </TableBody>
               </Table>
             </div>

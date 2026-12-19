@@ -12,16 +12,19 @@ import {
 } from "./types";
 import { NutritionPackage, NutritionRedemption } from "@/types";
 
+const EMPTY_PACKAGES: NutritionPackage[] = [];
+const EMPTY_REDEMPTIONS: NutritionRedemption[] = [];
+
 export function useNutritionPackages(pekonId?: string) {
   return useApiQuery<NutritionPackage[]>("/nutrition/packages", {
     params: pekonId ? { pekonId } : undefined,
-    fallbackData: [],
+    fallbackData: EMPTY_PACKAGES,
   });
 }
 
 export function useMyRedemptions() {
   return useApiQuery<NutritionRedemption[]>("/nutrition/redemptions/me", {
-    fallbackData: [],
+    fallbackData: EMPTY_REDEMPTIONS,
   });
 }
 
@@ -29,7 +32,7 @@ export function usePekonRedemptions(pekonId: string) {
   return useApiQuery<NutritionRedemption[]>(
     pekonId ? `/nutrition/redemptions/pekon/${pekonId}` : null,
     {
-      fallbackData: [],
+      fallbackData: EMPTY_REDEMPTIONS,
     }
   );
 }

@@ -18,8 +18,8 @@
 | **Kategori Peserta** | Kategori Umum / Perguruan Tinggi / Komunitas Pengembang Perangkat Lunak Kabupaten Pringsewu |
 | **Fokus Sasaran Tematik** | Ekonomi Sirkular Desa, Pemberdayaan Disabilitas & Lansia (*Zero-Discrimination*), Ketahanan Pangan & Logistik Komuter, Digitalisasi BUMDes, Pengentasan Stunting |
 | **Entitas Pengembang** | Tim Pengembang KompasIptek Pringsewu |
-| **Lokasi Uji Teoretis/Kajian** | 9 Kecamatan dan 126 Pekon se-Kabupaten Pringsewu, Provinsi Lampung |
-| **Tahun Penyusunan** | 2026 |
+| **Lokasi Uji Teoretis/Kajian** | 9 Pekon Rintisan Representatif se-Kabupaten Pringsewu (Pagelaran, Pringsewu Barat, Gading Rejo, Sukoharjo, Ambarawa, Adiluwih, Banyumas, Pardasuka, Pagelaran Utara) mencakup 9 Kecamatan dan 126 Pekon, Provinsi Lampung |
+| **Tahun Penyusunan** | November 2026 |
 
 ---
 
@@ -32,20 +32,20 @@
 ### Abstrak (Bahasa Indonesia)
 Kesenjangan ekonomi desa-kota di Kabupaten Pringsewu, Lampung, masih diwarnai oleh asimetri informasi harga komoditas hasil bumi, tingginya biaya logistik antar-pekon yang tidak terjangkau kurir komersial konvensional, serta eksklusi kelompok rentan (penyandang disabilitas, lansia, dan perempuan kepala keluarga/PEKKA) dari pasar kerja formal dan akses permodalan tanpa agunan BUMDes. Di sisi lain, ancaman malnutrisi kronis (stunting) pada balita pedesaan menuntut adanya skema intervensi gizi mandiri berbasis kedaulatan pangan lokal. 
 
-Penelitian dan pengembangan inovasi ini menghadirkan **JEJARING-SEWU (SINERGI-PEKON)**, sebuah ekosistem *Enterprise Circular Economy* terpadu berbasis aplikasi lintas platform: *Backend REST API* (NestJS, PostgreSQL 16 PostGIS, Redis, Prisma ORM), *Web Dashboard* Otoritas BUMDes & BAPPERIDA (Next.js App Router, Tailwind CSS, shadcn/ui), serta *Mobile Client* Warga (React Native Expo SDK). Inovasi ini mengintegrasikan lima pilar terobosan: (1) Bursa Hasil Bumi dengan perlindungan transparansi penawaran dan sistem *Referral Pengepul Jujur*; (2) Logistik *Nebeng-Jastip* searah yang memanfaatkan mobilitas komuter harian warga pekon; (3) Bursa Kerja Mikro (*Mini-Job*) ramah disabilitas dengan jaminan *Auto-Accept Lock* tanpa hak tolak sepihak dari pemberi kerja; (4) Protokol validasi fisik *Selfie Proof-of-Work (PoW)* anti-kecurangan ber-geotagging dan SHA-256 *cryptographic watermark*; serta (5) Sistem Pendukung Keputusan (SPK) *Alternative Credit Scoring* ($S_{kredit}$) berbasis algoritma AHP-TOPSIS yang membuka akses rekomendasi permodalan BUMDes Rp1.500.000 tanpa agunan sertifikat fisik, di mana akumulasi poin aktivitasnya dapat langsung ditebus menjadi Paket Protein Pangan Lokal pencegah stunting. 
+Penelitian dan pengembangan inovasi ini menghadirkan **JEJARING-SEWU (SINERGI-PEKON)**, sebuah ekosistem *Enterprise Circular Economy* terpadu berbasis monorepo lintas platform: *Backend REST API* (NestJS 10, PostgreSQL 16 PostGIS, Redis 7, BullMQ, Prisma 5, serta Smart OTP Dispatcher dengan failover cerdas FCM ke Resend email), *Web Dashboard* Otoritas BUMDes & BAPPERIDA (Next.js 14 App Router, Edge Middleware RBAC, Tailwind CSS, shadcn/ui), serta *Mobile Client* Warga (React Native Expo SDK 58, arsitektur *Feature-Driven Development* 8 modul, sistem desain PanelUI dengan tipografi native Android *Geist No-Fake-Bold*, dan *Axios Auto-Refresh Token 401*). Inovasi ini mengintegrasikan lima pilar terobosan: (1) Bursa Hasil Bumi dengan perlindungan transparansi penawaran dan sistem *Referral Pengepul Jujur*; (2) Logistik *Nebeng-Jastip* searah yang memanfaatkan mobilitas komuter harian warga pekon; (3) Bursa Kerja Mikro (*Mini-Job*) ramah disabilitas dengan jaminan *Auto-Accept Lock* tanpa hak tolak sepihak dari pemberi kerja; (4) Protokol validasi fisik *Selfie Proof-of-Work (PoW)* anti-kecurangan ber-geotagging dan SHA-256 *cryptographic watermark*; serta (5) Sistem Pendukung Keputusan (SPK) *Alternative Credit Scoring* ($S_{kredit}$) berbasis algoritma AHP-TOPSIS yang membuka akses rekomendasi permodalan BUMDes Rp1.500.000 tanpa agunan sertifikat fisik, di mana akumulasi poin aktivitasnya dapat langsung ditebus menjadi 15 Paket Protein Pangan Lokal pencegah stunting.
 
-Meskipun sistem rekayasa perangkat lunak ini belum diuji coba secara operasional skala penuh (*live field deployment*) pada populasi luas, analisis penilaian potensi terukur menunjukkan proyeksi efisiensi ongkos angkut barang warga hingga 40–60%, peningkatan margin pendapatan petani lokal sebesar 15–25% akibat reduksi mata rantai tengkulak spekulatif, keterbukaan lapangan kerja harian bagi ratusan pekerja disabilitas pekon, dan mitigasi risiko pembiayaan BUMDes secara presisi melalui rekam jejak kerja digital yang *immutable*.
+Meskipun sistem rekayasa perangkat lunak ini belum diuji coba secara operasional skala penuh (*live field deployment*) pada populasi luas, analisis penilaian potensi terukur pada 9 pekon percontohan Pringsewu menunjukkan proyeksi efisiensi ongkos angkut barang warga hingga 40–60%, peningkatan margin pendapatan petani lokal sebesar 15–25% akibat reduksi mata rantai tengkulak spekulatif, keterbukaan lapangan kerja harian bagi ratusan pekerja disabilitas pekon, dan mitigasi risiko pembiayaan BUMDes secara presisi melalui rekam jejak kerja digital yang *immutable*.
 
-**Kata Kunci:** *JEJARING-SEWU, Ekonomi Sirkular, Nebeng-Jastip, Inklusi Disabilitas, Proof-of-Work, AHP-TOPSIS, Skor Kredit BUMDes, Stunting, Pringsewu.*
+**Kata Kunci:** *JEJARING-SEWU, Ekonomi Sirkular, Nebeng-Jastip, Inklusi Disabilitas, Proof-of-Work, AHP-TOPSIS, Skor Kredit BUMDes, Stunting, Smart OTP, Pringsewu.*
 
 ---
 
 ### Abstract (English)
-*Economic disparities between rural and urban areas in Pringsewu Regency, Lampung, are exacerbated by harvest price information asymmetry, prohibitively high rural micro-logistics costs, and the economic exclusion of vulnerable groups (people with disabilities, the elderly, and female heads of households/PEKKA) from formal labor markets and collateral-free microcredits from Village-Owned Enterprises (BUMDes). Concurrently, toddler stunting requires self-sustaining nutrition intervention mechanisms anchored in local food ecosystems. This research and development initiative introduces **JEJARING-SEWU (SINERGI-PEKON)**, an enterprise-grade circular economy platform spanning a high-concurrency Backend API (NestJS, PostgreSQL 16 PostGIS, Redis, Prisma ORM), an Administrative Web Dashboard for BUMDes & BAPPERIDA (Next.js, Tailwind CSS, shadcn/ui), and an accessible Citizen Mobile Client (React Native Expo SDK).*
+*Economic disparities between rural and urban areas in Pringsewu Regency, Lampung, are exacerbated by harvest price information asymmetry, prohibitively high rural micro-logistics costs, and the economic exclusion of vulnerable groups (people with disabilities, the elderly, and female heads of households/PEKKA) from formal labor markets and collateral-free microcredits from Village-Owned Enterprises (BUMDes). Concurrently, toddler stunting requires self-sustaining nutrition intervention mechanisms anchored in local food ecosystems. This research and development initiative introduces **JEJARING-SEWU (SINERGI-PEKON)**, an enterprise-grade circular economy platform spanning a high-concurrency Backend API (NestJS 10, PostgreSQL 16 PostGIS, Redis 7, BullMQ, Prisma 5, and Smart OTP Dispatcher with FCM-to-Resend fallback), an Administrative Web Dashboard for BUMDes & BAPPERIDA (Next.js 14 App Router, Edge Middleware RBAC, Tailwind CSS, shadcn/ui), and an accessible Citizen Mobile Client (React Native Expo SDK 58, 8-module Feature-Driven Development, PanelUI design system with Geist No-Fake-Bold native typography, and Axios 401 Auto-Refresh Token interceptor).*
 
-*The innovation synergizes five core pillars: (1) A Fair Harvest Exchange featuring transparent bidding and Honest Collector Referrals; (2) Shared-route Commuter Logistics (Nebeng-Jastip) harnessing daily inter-village mobility; (3) An Inclusive Micro-Job Board with an anti-bias Auto-Accept Lock guarantee; (4) A cryptographic, anti-fraud Selfie Proof-of-Work (PoW) physical task validation protocol; and (5) An Alternative Credit Scoring ($S_{kredit}$) Decision Support System powered by AHP-TOPSIS algorithms, granting unbanked villagers access to Rp1,500,000 unsecured BUMDes productive loans, with reputation points redeemable for local anti-stunting high-protein food packs. While wide-scale live field testing has not yet been conducted, theoretical potential assessments demonstrate estimated delivery cost reductions of 40–60%, local farmer profit margin gains of 15–25% via middleman chain reduction, guaranteed daily earning opportunities for disabled citizens, and robust microfinance risk mitigation for BUMDes.*
+*The innovation synergizes five core pillars: (1) A Fair Harvest Exchange featuring transparent bidding and Honest Collector Referrals; (2) Shared-route Commuter Logistics (Nebeng-Jastip) harnessing daily inter-village mobility; (3) An Inclusive Micro-Job Board with an anti-bias Auto-Accept Lock guarantee; (4) A cryptographic, anti-fraud Selfie Proof-of-Work (PoW) physical task validation protocol; and (5) An Alternative Credit Scoring ($S_{kredit}$) Decision Support System powered by AHP-TOPSIS algorithms, granting unbanked villagers access to Rp1,500,000 unsecured BUMDes productive loans, with reputation points redeemable for 15 local anti-stunting high-protein food packages. While wide-scale live field testing has not yet been conducted, theoretical potential assessments across 9 pilot villages in Pringsewu demonstrate estimated delivery cost reductions of 40–60%, local farmer profit margin gains of 15–25% via middleman chain reduction, guaranteed daily earning opportunities for disabled citizens, and robust microfinance risk mitigation for BUMDes.*
 
-**Keywords:** *JEJARING-SEWU, Circular Economy, Crowd-shipping, Inclusive Employment, Proof-of-Work, AHP-TOPSIS, BUMDes Credit Scoring, Stunting Intervention, Pringsewu Regency.*
+**Keywords:** *JEJARING-SEWU, Circular Economy, Crowd-shipping, Inclusive Employment, Proof-of-Work, AHP-TOPSIS, BUMDes Credit Scoring, Stunting Intervention, Smart OTP, Pringsewu Regency.*
 
 ---
 
@@ -53,7 +53,20 @@ Meskipun sistem rekayasa perangkat lunak ini belum diuji coba secara operasional
 
 ### 2.1. Latar Belakang
 
-Kabupaten Pringsewu dengan luas wilayah 625 km² terdiri dari 9 kecamatan dan 126 pekon (desa) serta 5 kelurahan. Sebagai daerah penyangga agraris dan sentra perdagangan yang dinamis di Provinsi Lampung, Pringsewu memiliki potensi agrikultur (padi, singkong, kakao, kelapa, pisang, dan perikanan air tawar) serta mobilitas komuter warga pedesaan yang sangat tinggi menuju pusat-pusat perdagangan seperti Pasar Induk Pringsewu, Gadingrejo, dan Sukoharjo. Namun, di balik potensi geografis tersebut, terdapat sejumlah permasalahan struktural yang belum terpecahkan secara terintegrasi:
+Kabupaten Pringsewu dengan luas wilayah 625 km² terdiri dari 9 kecamatan dan 126 pekon (desa) serta 5 kelurahan. Sebagai daerah penyangga agraris dan sentra perdagangan yang dinamis di Provinsi Lampung, Pringsewu memiliki potensi agrikultur (padi, singkong, kakao, kelapa, pisang, dan perikanan air tawar) serta mobilitas komuter warga pedesaan yang sangat tinggi menuju pusat-pusat perdagangan seperti Pasar Induk Pringsewu, Gadingrejo, dan Sukoharjo. 
+
+Untuk memastikan keberhasilan implementasi platform secara presisi dan terukur, kajian rekayasa dan pengujian sistem ini memetakan **9 Pekon Rintisan Representatif se-Kabupaten Pringsewu** yang mencakup karakteristik geografis dataran sentra padi, perikanan air tawar kolam bioflok, perkebunan perbukitan, hingga kawasan komuter perbatasan:
+1. **Pekon Pagelaran** (Kecamatan Pagelaran, Kode: `18.10.02.2001`, Koordinat: `-5.3421, 104.9452`) — Didukung oleh **BUMDes Mandiri Sejahtera Pagelaran**, sentra perikanan lele/nila dan komoditas padi sawah irigasi.
+2. **Pringsewu Barat** (Kecamatan Pringsewu, Kode: `18.10.01.1001`, Koordinat: `-5.3587, 104.9741`) — Didukung oleh **BUMDes Karya Bersama Barat**, pusat aglomerasi komuter perdagangan kota dan pengrajin olahan pangan.
+3. **Pekon Gading Rejo** (Kecamatan Gadingrejo, Kode: `18.10.03.2001`, Koordinat: `-5.3612, 105.0234`) — Didukung oleh **BUMDes Berkah Gading Rejo**, gerbang komuter timur koridor Pringsewu–Bandar Lampung dan sentra bibit tanaman.
+4. **Pekon Sukoharjo** (Kecamatan Sukoharjo, Kode: `18.10.04.2001`, Koordinat: `-5.2981, 104.9912`) — Didukung oleh **BUMDes Sukoharjo Maju**, sentra peternakan kambing etawa, puyuh petelur, dan industri anyaman bambu.
+5. **Pekon Ambarawa** (Kecamatan Ambarawa, Kode: `18.10.05.2001`, Koordinat: `-5.4123, 104.9621`) — Didukung oleh **BUMDes Makmur Ambarawa**, koridor komuter selatan menuju Pardasuka dan lumbung jagung hibrida.
+6. **Pekon Adiluwih** (Kecamatan Adiluwih, Kode: `18.10.06.2001`, Koordinat: `-5.2534, 105.0412`) — Didukung oleh **BUMDes Adiluwih Mandiri**, kawasan perkebunan karet, kakao, dan industri gula merah kelapa.
+7. **Pekon Banyumas** (Kecamatan Banyumas, Kode: `18.10.07.2001`, Koordinat: `-5.3125, 104.9123`) — Didukung oleh **BUMDes Sumber Rejeki Banyumas**, sentra hortikultura sayuran organik, beras merah, dan budidaya daun kelor.
+8. **Pekon Pardasuka** (Kecamatan Pardasuka, Kode: `18.10.08.2001`, Koordinat: `-5.4412, 104.9812`) — Didukung oleh **BUMDes Harapan Bersama Pardasuka**, kawasan agrowisata perbukitan, penghasil kopi robusta, lada, dan pisang tanduk.
+9. **Pekon Pagelaran Utara** (Kecamatan Pagelaran Utara, Kode: `18.10.09.2001`, Koordinat: `-5.2812, 104.9212`) — Didukung oleh **BUMDes Rimba Makmur Pagelaran Utara**, wilayah pekon hulu hutan lindung dan sentra getah dammar serta kakao rakyat.
+
+Namun, di balik potensi geografis tersebut, terdapat sejumlah permasalahan struktural yang belum terpecahkan secara terintegrasi:
 
 ```mermaid
 flowchart TD
@@ -94,7 +107,11 @@ Menjawab kelima paradoks pedesaan tersebut, dikembangkanlah platform teknologi *
 Berdasarkan rumusan masalah di atas, tujuan dari penelitian dan rekayasa inovasi JEJARING-SEWU adalah:
 
 1. **Membangun Arsitektur Perangkat Lunak Terpadu Berstandar Enterprise yang Efisien:**
-   Merancang dan mengimplementasikan sistem monorepo terstruktur yang terdiri atas *Backend REST API* (NestJS, PostgreSQL 16 PostGIS, Redis, Prisma ORM), *Web Dashboard* Otoritas Desa & Daerah (Next.js 14/15, Tailwind CSS, shadcn/ui), dan *Mobile Client Application* (React Native Expo SDK) dengan prinsip *Cost-Benefit C3* (hemat biaya operasional server Rp50.000 – Rp300.000/bulan pada fase awal melalui optimasi VPS mandiri dan Cloudflare).
+   Merancang dan mengimplementasikan sistem monorepo terstruktur yang terdiri atas:
+   - *Backend REST API*: NestJS 10, PostgreSQL 16 PostGIS, Prisma 5, Redis 7, BullMQ Outbox, serta Smart OTP Dispatcher dengan failover cerdas FCM ke Resend email.
+   - *Web Dashboard*: Next.js 14 App Router, Edge Middleware RBAC, Tailwind CSS, shadcn/ui universal skeleton, dan Hybrid Data Provider untuk otoritas BUMDes & BAPPERIDA.
+   - *Mobile Client Application*: React Native Expo SDK 58, arsitektur *Feature-Driven Development* (FDD), PanelUI design system bebas AI-slop, tipografi native Android *Geist No-Fake-Bold*, dan *Axios Auto-Refresh Token 401* via SecureStore.
+   - Menjunjung tinggi prinsip efisiensi *Cost-Benefit C3* (hemat biaya operasional server Rp50.000 – Rp300.000/bulan pada fase awal melalui optimasi VPS mandiri dan Cloudflare).
 
 2. **Menyediakan Bursa Hasil Bumi Transparan dan Jaringan Referral Terpercaya:**
    Menciptakan sistem lelang mini komoditas desa yang adil (*fair bidding*) serta insentif komisi mikro bagi warga yang merekomendasikan pengepul jujur (*Trusted Collector Referral*), sehingga memotong rantai spekulasi tengkulak gelap.
@@ -248,7 +265,7 @@ graph TD
 ### 4.2. Implementasi Tiga Komponen Repositori
 
 #### A. Backend API Server (`/Backend`)
-Dibangun dengan Node.js dan kerangka kerja NestJS, melayani *endpoint* REST API terstandarisasi (`/api/v1`) dengan prinsip *Zero Raw SQL Unsafe* menggunakan Prisma ORM.
+Dibangun dengan Node.js dan kerangka kerja NestJS 10, melayani *endpoint* REST API terstandarisasi (`/api/v1`) dengan prinsip *Zero Raw SQL Unsafe* menggunakan Prisma 5 ORM dan basis data PostgreSQL 16 PostGIS.
 
 Fitur-fitur unggulan pada backend meliputi:
 1. **Pessimistic Row-Level Locking & Concurrency Control (ACID):**
@@ -257,6 +274,10 @@ Fitur-fitur unggulan pada backend meliputi:
    Setiap foto bukti kerja yang diunggah divalidasi keasliannya melalui pengecekan flag `isCameraDirect: true` (memblokir manipulasi berkas dari galeri ponsel), verifikasi *checksum* biner SHA-256 sisi server, serta verifikasi koordinat GPS radius pekon.
 3. **Double-Entry Wallet & Ledger Immutability:**
    Setiap saldo tunai maupun poin reputasi memiliki pencatatan riwayat berpasangan (*balanceBefore*, *balanceAfter*, *amount*, *entryType*) yang dilindungi tanda tangan HMAC-SHA256 untuk mendeteksi indikasi pemalsuan basis data.
+4. **Smart OTP Dispatcher dengan Outbox BullMQ & Failover Multikanal:**
+   Autentikasi kode OTP 6 digit dikelola oleh worker asinkron BullMQ dengan isolasi Redis 7. Sistem menerapkan strategi adaptif berbasis platform (`X-Client-Platform`):
+   - Klien Web: Kode OTP langsung dikirimkan ke alamat email resmi pengguna menggunakan integrasi Resend API.
+   - Klien Mobile: Kode OTP diprioritaskan dikirimkan via *Firebase Cloud Messaging* (FCM) *data-only payload* ke perangkat ponsel warga; apabila token FCM tidak terdaftar atau pengiriman gagal, sistem secara otomatis melakukan *fallback* seketika ke pengiriman email Resend tanpa mengganggu alur masuk (*login*) pengguna.
 
 ```typescript
 // Cuplikan Implementasi Row-Level Lock & Auto-Accept di Backend NestJS
@@ -295,35 +316,39 @@ async claimDisabilityMiniJob(jobId: string, workerId: string, idempotencyKey: st
 ```
 
 #### B. Web Dashboard & Hybrid PWA (`/Web`)
-Aplikasi antarmuka berbasis web dibangun menggunakan Next.js App Router, Tailwind CSS, dan komponen pustaka `shadcn/ui`. Web ini menyediakan portal kerja khusus berdasarkan hak akses (*Role-Based Access Control*):
+Aplikasi antarmuka berbasis web dibangun menggunakan Next.js 14 App Router, Tailwind CSS, dan komponen pustaka `shadcn/ui`. Dilengkapi dengan Edge Middleware RBAC (`middleware.ts`) yang membaca session cookie (`X-User-Role`, `X-User-PekonId`), universal skeleton loading bebas *content layout shift*, dan arsitektur *Hybrid Data Provider* (SSR initial fetch + CSR client polling). Web ini menyediakan portal kerja khusus berdasarkan hak akses (*Role-Based Access Control*):
 1. **Portal Administrator BUMDes (`/bumdes`):**
-   - **Verifikasi NIK Warga:** Memvalidasi identitas warga pendaftar secara manual dan pencocokan data fisik KTP sebelum mengaktifkan flag `isNikVerified`.
-   - **Credit Scoring & Disbursement:** Memantau daftar warga dengan skor kredit Grade A ($\ge 85$), memverifikasi riwayat foto Selfie PoW pekerjaan warga, dan mengeksekusi tombol persetujuan pencairan modal kerja Rp1.500.000 tanpa agunan.
-   - **Distribusi Paket Pangan Stunting:** Memantau stok telur dan ikan lokal pekon, serta memvalidasi klaim kupon pangan gizi warga berisiko stunting.
-   - **Bursa Kerja Pekon:** Memfasilitasi pendaftaran lowongan kerja harian mikro dari warga mampu atau unit usaha desa bagi warga rentan.
+   - **Verifikasi NIK Warga (`/bumdes/verifikasi-nik`):** Memvalidasi identitas warga pendaftar secara manual dan pencocokan data fisik KTP sebelum mengaktifkan flag `isNikVerified`.
+   - **Credit Scoring & Disbursement (`/bumdes/credit-scoring` & `/bumdes/disbursement`):** Memantau daftar warga dengan skor kredit Grade A ($\ge 85$), memverifikasi riwayat foto Selfie PoW pekerjaan warga, dan mengeksekusi tombol persetujuan pencairan modal kerja Rp1.500.000 tanpa agunan.
+   - **Distribusi Paket Pangan Stunting (`/bumdes/nutrition`):** Memantau kuota 15 paket nutrisi lokal pekon, serta memvalidasi klaim kupon pangan gizi warga berisiko stunting.
+   - **Bursa Kerja Pekon (`/bumdes/bursa-kerja`):** Memfasilitasi pendaftaran lowongan kerja harian mikro dari warga mampu atau unit usaha desa bagi warga rentan.
 2. **Portal Otoritas BAPPERIDA Kabupaten Pringsewu (`/bapperida`):**
-   - **Eksekutif Overview:** Menyajikan metrik agregat volume transaksi bursa panen, frekuensi jastip, serapan tenaga kerja disabilitas, dan total modal berputar di seluruh BUMDes.
-   - **Radar SPK & Distribusi Kredit Pekon:** Visualisasi grafik perbandingan kualitas kredit warga antar-kecamatan untuk pemetaan alokasi intervensi permodalan daerah.
-   - **Peta Interaktif Risiko Stunting:** Pemetaan spasial sebaran keluarga rentan stunting dan pemantauan penukaran paket pangan kaya protein hewani secara *real-time*.
-   - **Audit Trail & Governance Log:** Rekam jejak transparan seluruh aksi pencairan modal BUMDes dan validasi identitas guna mencegah penyalahgunaan wewenang.
+   - **Eksekutif Overview (`/bapperida/overview`):** Menyajikan metrik agregat volume transaksi bursa panen, frekuensi jastip, serapan tenaga kerja disabilitas, dan total modal berputar di seluruh BUMDes 9 pekon.
+   - **Radar SPK & Distribusi Kredit Pekon (`/bapperida/spk-radar`):** Visualisasi grafik perbandingan kualitas kredit warga antar-kecamatan untuk pemetaan alokasi intervensi permodalan daerah.
+   - **Peta Interaktif Risiko Stunting (`/bapperida/stunting-map`):** Pemetaan spasial sebaran keluarga rentan stunting dan pemantauan penukaran paket pangan kaya protein hewani secara *real-time*.
+   - **Audit Trail & Governance Log (`/bapperida/audit-trail`):** Rekam jejak transparan seluruh aksi pencairan modal BUMDes dan validasi identitas guna mencegah penyalahgunaan wewenang.
 3. **Citizen Hybrid PWA (`/citizen`):**
-   - Antarmuka ramah pengguna bagi warga yang mengakses melalui peramban web ponsel pintar spesifikasi rendah, mencakup modul penawaran panen, penitipan jastip, pemantauan saldo dompet gizi, dan klaim tugas mikro.
+   - Antarmuka ramah pengguna bagi warga yang mengakses melalui peramban web ponsel pintar spesifikasi rendah, mencakup modul penawaran panen (`/citizen/bursa`), penitipan jastip (`/citizen/jastip`), pemantauan saldo dompet gizi (`/citizen/poin`), dan klaim tugas mikro (`/citizen/mini-job`).
 
 #### C. Mobile Client Application (`/Mobile`)
-Aplikasi mobile warga dibangun menggunakan React Native dengan Expo SDK (TypeScript) yang dirancang secara khusus untuk menjawab kendala infrastruktur pedesaan:
-1. **Aksesibilitas Penuh Ramah Disabilitas (*Zero-Discrimination UI*):**
-   Setiap komponen tombol, daftar tugas, dan form masukan dilengkapi atribut `accessible={true}` dan `accessibilityLabel` yang kompatibel penuh dengan pembaca layar *Android TalkBack*, memfasilitasi tunanetra dan difabel fisik.
-2. **Kamera Bukti Kerja Khusus (*Direct Capture Camera Only*):**
+Aplikasi mobile warga dibangun menggunakan React Native Expo SDK 58 (TypeScript) dengan arsitektur modular *Feature-Driven Development* (FDD) 8 domain terisolasi (`auth`, `commuter`, `credit-scoring`, `harvest`, `mini-job`, `nutrition`, `transaction-pow`, `wallet`). Aplikasi menggunakan sistem desain **PanelUI** bebas *AI-slop* yang dirancang secara khusus untuk menjawab kendala perangkat dan infrastruktur pedesaan:
+1. **Tipografi Native Android Geist (No-Fake-Bold):**
+   Memuat keluarga font `Geist` (Regular, Medium, SemiBold, Bold, ExtraBold, Black) dan `GeistMono` secara eksplisit via `useFonts`. Seluruh penulisan teks tebal menggunakan pemetaan fisik `fontFamily: 'Geist-Bold'` tanpa atribut `fontWeight` mentah, menjamin keterbacaan sempurna di Android tanpa risiko *synthetic faux-bold* atau degradasi ke font sistem bawaan.
+2. **Alur Onboarding Figma & Splash Screen Lottie:**
+   Dilengkapi animasi splash screen modern (`assets/animations/splash.json`) berbasis Lottie dan 4-slide onboarding kapsuler berbasis desain resmi Figma (`node-id=15:341`) yang mengedukasi warga mengenai alur ekonomi sirkular desa sebelum masuk ke aplikasi.
+3. **Axios Interceptor 401 & Auto-Refresh Token Transparan:**
+   Kredensial disimpan secara aman di `Expo SecureStore` (Android hardware-backed keystore). Saat access token JWT (15 menit) kedaluwarsa, interceptor Axios otomatis memperbarui token via endpoint `POST /auth/refresh` di latar belakang dan mengulang request tanpa mengeluarkan pengguna secara paksa.
+4. **Kamera Bukti Kerja Khusus (*Direct Capture Camera Only*):**
    Menggunakan pustaka `expo-camera` yang mengunci input visual hanya melalui bidikan lensa langsung saat serah-terima barang atau pekerjaan tuntas, menolak pemilihan foto dari galeri memori untuk meniadakan manipulasi foto.
-3. **Kompresi Klien & Penyematan Watermark Kriptografis:**
-   Melalui `expo-image-manipulator`, resolusi foto dikompresi hingga < 300 KB sebelum diunggah demi menghemat kuota internet pedesaan, serta ditempeli teks watermark permanen berupa koordinat GPS lintang-bujur, nama pekon, ID transaksi, dan waktu server.
-4. **Ketahanan Jaringan Sinyal Lemah (*Offline-First SQLite Queue*):**
-   Memanfaatkan `expo-sqlite`, ketika warga mengambil foto selfie di area perkebunan atau lembah pekon yang mengalami *blank-spot* sinyal internet, transaksi dienkripsi dan disimpan dalam antrean lokal, kemudian diunggah secara otomatis di latar belakang (*background task*) begitu perangkat kembali mendeteksi sinyal internet.
-5. **Navigasi 4 Tab Fungsional Utama:**
-   - **Tab 1: Peta Komuter Searah (`/commuter`):** Menampilkan rute komuter aktif dan pemesanan penitipan barang searah (*Nebeng-Jastip*).
-   - **Tab 2: Bursa Panen & Mini-Job (`/marketplace`):** Menampilkan daftar komoditas panen lokal dan lowongan kerja mikro ramah disabilitas.
-   - **Tab 3: Kamera Verifikasi Selfie PoW (`/verify`):** Modul pemindaian dan pengambilan bukti kerja langsung.
-   - **Tab 4: Profil, Dompet & Skor Kredit (`/profile`):** Memantau saldo kas mikro, saldo Poin Gizi, visualisasi skor kredit $S_{kredit}$, dan tombol penukaran paket gizi.
+5. **Kompresi Klien & Penyematan Watermark Kriptografis:**
+   Melalui `expo-image-manipulator` dan `expo-crypto`, biner foto dihitung hash SHA-256 dan dikompresi hingga < 300 KB sebelum diunggah demi menghemat kuota internet pedesaan, serta ditempeli teks watermark permanen berupa koordinat GPS lintang-bujur, nama pekon, ID transaksi, dan waktu server.
+6. **Ketahanan Jaringan Sinyal Lemah (*Offline-First SQLite Queue*):**
+   Memanfaatkan `expo-sqlite`, ketika warga bertransaksi di perkebunan pekon yang mengalami *blank-spot* sinyal seluler, transaksi dienkripsi dan disimpan dalam antrean lokal, kemudian diunggah secara otomatis di latar belakang begitu perangkat kembali mendeteksi sinyal internet.
+7. **Navigasi 4 Tab Fungsional Island (`app/(tabs)/`):**
+   - **Tab 1: Peta Komuter Searah (`app/(tabs)/commuter.tsx`):** Menampilkan rute komuter aktif dalam radius 10/25/50 km dan pemesanan penitipan barang searah (*Nebeng-Jastip*) dengan interval ping GPS 15 detik.
+   - **Tab 2: Bursa Panen & Mini-Job (`app/(tabs)/marketplace.tsx`):** Menampilkan katalog komoditas panen lokal dan bursa kerja mikro ramah disabilitas dengan filter tripartit.
+   - **Tab 3: Kamera Verifikasi Selfie PoW (`app/(tabs)/verify-camera.tsx`):** Modul bidikan kamera langsung ber-reticle presisi untuk validasi transaksi fisik.
+   - **Tab 4: Profil, Dompet & Skor Kredit (`app/(tabs)/profile-wallet.tsx`):** Memantau saldo kas mikro, saldo Poin Gizi, mutasi buku besar *double-entry*, kartu skor kredit $S_{kredit}$, penukaran paket gizi stunting, serta tombol aksesibilitas teks besar bagi lansia.
 
 ---
 
@@ -341,18 +366,18 @@ sequenceDiagram
 
     Note over Petani,Kurir: MODUL 1, 2, & 3: Transaksi Ekonomi & Pekerjaan
     Petani->>App: Pasang Lowongan Mini-Job Ramah Difabel (Rp 35.000)
-    App->>Backend: POST /api/v1/mini-job/create
+    App->>Backend: POST /api/v1/mini-jobs
     Backend->>DB: Simpan MiniJob (status: OPEN)
     
     Kurir->>App: Tekan Ambil Tugas (Prioritas Difabel)
-    App->>Backend: POST /api/v1/mini-job/{id}/claim (X-Idempotency-Key)
+    App->>Backend: POST /api/v1/mini-jobs/{id}/claim-disability (X-Idempotency-Key)
     Backend->>DB: Interactive Transaction: SELECT FOR UPDATE NOWAIT & Status = LOCKED_BY_PRIORITY
     Backend-->>Kurir: Konfirmasi Kerja Terkunci (Tanpa Tombol Tolak)
 
     Note over Kurir,App: MODUL 4: Validasi Kerja Fisik (Selfie PoW)
     Kurir->>App: Buka Kamera Verifikasi (Direct Camera Only)
     App->>App: Sisipkan Watermark (GPS Lat/Lng, Nama Pekon, Timestamp) & Hitung SHA-256
-    App->>Backend: POST /api/v1/transaction-pow/verify (Upload Foto + Geotag)
+    App->>Backend: POST /api/v1/transactions/{id}/selfie-pow (Upload Foto + Geotag)
     Backend->>DB: Simpan SelfieProofOfWork & Status UnifiedTransaction = VERIFIED_COMPLETED
     
     Note over Backend,DB: MODUL 5: Double-Entry Ledger & Hitung Skor SPK
@@ -361,12 +386,13 @@ sequenceDiagram
     alt Skredit >= 85 (Grade A)
         Backend->>DB: Terbitkan Rekomendasi Pinjaman Rp 1.500.000 Tanpa Agunan
         Backend->>BUMDes: Notifikasi Masuk ke Dashboard BUMDes
-        BUMDes->>DB: Setujui Pencairan Modal Usaha Warga
+        BUMDes->>Backend: POST /api/v1/credit-scoring/recommendations/{id}/approve
+        Backend->>DB: Setujui Pencairan Modal Usaha Warga
     end
 
     Note over Kurir,BUMDes: MODUL 6: Intervensi Gizi Stunting
-    Kurir->>App: Tukarkan 50 Poin Gizi untuk Paket Telur & Ikan Nila
-    App->>Backend: POST /api/v1/nutrition/redeem
+    Kurir->>App: Tukarkan 25 Poin Gizi untuk Paket Telur Bebek & Lele Pagelaran
+    App->>Backend: POST /api/v1/nutrition/packages/{id}/redeem
     Backend->>DB: Debet Poin di Wallet & Kurangi Stok Paket BUMDes
     BUMDes-->>Kurir: Serahkan Paket Pangan Protein Tinggi untuk Balita
 ```
@@ -527,14 +553,30 @@ timeline
 2. **Prosedur:**
    - Setiap penyelesaian tugas mikro atau pengantaran jastip memberikan tambahan saldo Poin Gizi (5 – 15 poin) ke dompet warga.
    - Warga yang memiliki balita atau terdaftar dalam keluarga risiko stunting membuka menu penukaran gizi di aplikasi mobile atau PWA.
-   - Warga menukarkan 50 Poin Gizi untuk 1 Paket Pangan Protein Tinggi (berisi 1 karpet telur ayam lokal pekon dan 1 kg ikan nila segar budidaya desa).
-   - Sistem mendebet saldo poin pada dompet *Double-Entry* dan mengurangi kuota stok paket pangan pekon di basis data.
+   - Warga memilih dari 15 Paket Pangan Bergizi Lokal (15 – 40 Poin Gizi, misal: Paket Telur Bebek Lokal + Lele Segar seharga 25 Poin Gizi).
+   - Sistem mengecek saldo poin, mencatat mutasi pada dompet *Double-Entry*, dan mengurangi kuota stok paket pangan pekon di basis data.
    - Warga mengambil paket pangan fisik di gerai BUMDes atau diantarkan langsung oleh kurir jastip pekon.
 
 ---
 
-### 6.2. Matriks Pemetaan Penerima Manfaat Inovasi
+#### Daftar Akun Uji Terverifikasi & Peran Sistem (Master Seed Data)
+Untuk keperluan pengujian fungsional dan audit teknis, basis data telah dilengkapi 7 akun pengguna representatif dari seluruh 6 peran platform yang terikat pada master pekon Kabupaten Pringsewu:
 
+| Peran Pengguna (*Role*) | Nama Pengguna | Nomor Identitas / Kontak | Pekon Afiliasi | Keterangan & Atribut Khusus |
+| :--- | :--- | :--- | :--- | :--- |
+| **SUPER_ADMIN** | Bintang SuperAdmin | `087888316935` | Pringsewu Barat | Otoritas penuh sistem, manajemen konfigurasi & pengguna monorepo. |
+| **ADMIN_BUMDES** | Ahmad Fauzi | `081234567891` | Pekon Pagelaran | Operator BUMDes Mandiri Sejahtera: verifikasi NIK, penyaluran kredit & paket gizi. |
+| **ADMIN_BAPPERIDA**| Dr. Hendro | `081234567892` | Pringsewu Barat | Otoritas BAPPERIDA: audit trail, radar SPK daerah, pemantauan risiko stunting. |
+| **PENGEPUL** | H. Suratno | `081234567893` | Pekon Pagelaran | Pengepul resmi pekon terverifikasi (`isTrustedCollector: true`). |
+| **WARGA (Petani/Komuter)** | Pak Slamet Riyadi | `081234567894` | Pekon Pagelaran | Petani padi & kurir komuter Pagelaran–Pringsewu (`hasToddler: true`). |
+| **WARGA (Difabel)** | Mbak Yanti | `081234567895` | Pekon Pagelaran | Pekerja bursa mikro prioritas inklusi (`vulnerability: DISABILITAS_FISIK`). |
+| **UMKM (Pemberi Kerja)** | Bu Siti Aminah | `081234567896` | Pringsewu Barat | Pelaku usaha olahan pangan lokal (`vulnerability: PEKKA_IBU_RUMAH_TANGGA`). |
+
+---
+
+### 6.2. Matriks Pemetaan Penerima Manfaat & Katalog Paket Gizi Stunting
+
+#### A. Matriks Pemetaan Penerima Manfaat Inovasi
 | Kategori Penerima Manfaat | Masalah Utama yang Dihadapi | Manfaat Langsung dari JEJARING-SEWU |
 | :--- | :--- | :--- |
 | **Penyandang Disabilitas & Lansia Produktif** | Diskriminasi seleksi kerja informal; tidak adanya pekerjaan harian mikro yang dapat diakses mandiri. | Akses prioritas bursa *Mini-Job* dengan jaminan *Auto-Accept Lock* (pemberi kerja tidak bisa menolak), antarmuka mobile kompatibel pembaca layar *TalkBack*, dan perolehan upah tunai harian. |
@@ -544,21 +586,96 @@ timeline
 | **Pengelola BUMDes Pekon** | Modal dana desa mengendap karena takut kredit macet jika tanpa agunan fisik; pembukuan manual rawan manipulasi. | Memiliki sistem penilaian kredit alternatif otomatis berstandar perbankan ($S_{kredit}$) berbasis rekam jejak kerja riil (*Selfie PoW*), membuka pasar baru bagi produk pangan desa. |
 | **Pemerintah Daerah (BAPPERIDA Pringsewu)** | Ketiadaan data *real-time* mengenai dinamika ekonomi desa, serapan tenaga kerja rentan, dan status sebaran stunting. | Dashboard eksekutif analitik satu pintu (*Radar SPK*, Peta Risiko Stunting, dan *Audit Trail* geospasial) untuk perumusan kebijakan pembangunan daerah berbasis bukti ilmiah (*evidence-based policy*). |
 
+#### B. Matriks 15 Paket Pangan Intervensi Stunting Berbasis Komoditas Lokal Pringsewu
+Seluruh paket nutrisi dipasok langsung oleh peternak, pembudidaya kolam air tawar, dan kelompok wanita tani (KWT) di pekon-pekon se-Kabupaten Pringsewu:
+
+| No | Nama Paket Nutrisi Lokal | Biaya Poin | Komposisi Pangan & Komoditas Sumber |
+| :---: | :--- | :---: | :--- |
+| 1 | **Paket Protein Hewani Super** | 25 Poin | Telur Bebek Lokal (10 butir) + Ikan Lele Segar (1 kg) dari pembudidaya bioflok Pagelaran. |
+| 2 | **Paket Pangan Sehat Kolam** | 30 Poin | Ikan Nila Segar (1 kg) + Sayuran Hijau Organik KWT Pekon Banyumas. |
+| 3 | **Paket MPASI Balita Pringsewu** | 20 Poin | Kacang Hijau Pilihan (1 kg) + Gula Aren Murni pengrajin Pekon Adiluwih. |
+| 4 | **Paket Susu Kambing Etawa** | 35 Poin | 2 Botol Susu Kambing Etawa Sukoharjo + Telur Ayam Kampung Nutrisi (10 butir). |
+| 5 | **Paket MPASI Kaya Zat Besi** | 20 Poin | Hati Ayam Probiotik BUMDes + Bayam Merah Petik Segar Banyumas. |
+| 6 | **Paket Daging Probiotik & Tempe** | 35 Poin | Daging Ayam Probiotik Potong Segar + Tempe Daun Pisang Higienis UMKM Pringsewu Barat. |
+| 7 | **Paket Buah Nutrisi Balita** | 15 Poin | Pepaya California Organik (2 buah) + Alpukat Mentega Perbukitan Pardasuka (1 kg). |
+| 8 | **Paket Gurame Kolam & Tahu Non-GMO**| 30 Poin | Ikan Gurame Segar Kolam Pekon Pagelaran (1 ekor/800g) + Tahu Kedelai Alami. |
+| 9 | **Paket Jamur Tiram & Sayur Daun** | 15 Poin | Jamur Tiram Segar Budidaya Sukoharjo (1 kg) + Aneka Daun Katuk & Kelor Petik. |
+| 10 | **Paket Lele Bioflok & Pisang Barangan**| 25 Poin | Ikan Lele Bioflok Siap Olah (1 kg) + 1 Sisir Pisang Barangan Kaya Kalium. |
+| 11 | **Paket Beras Merah Organik** | 25 Poin | Beras Merah Organik Bebas Pestisida Pekon Banyumas (2 kg) + Kacang Merah Kering. |
+| 12 | **Paket Telur Puyuh & Wortel Petik** | 20 Poin | Telur Puyuh Segar Peternak Sukoharjo (30 butir) + Wortel Segar Manis (1 kg). |
+| 13 | **Paket Pangan Hewani & Sari Kedelai** | 25 Poin | Fillet Ikan Air Tawar Segar (500g) + Minuman Sari Kedelai Murni Tanpa Pengawet (1 liter). |
+| 14 | **Paket Kelor Superfood & Ikan Mas** | 20 Poin | Ekstrak Daun Kelor Anti-Stunting + Ikan Mas Kolam Air Deras Pagelaran Utara (1 kg). |
+| 15 | **Paket Madu Hutan & Telur Kampung** | 40 Poin | Madu Hutan Murni Hutan Lindung Pagelaran Utara (250 ml) + Telur Ayam Kampung Khusus Ibu Hamil. |
+
 ---
 
 ### 6.3. Dokumentasi Teknis Kode & Antarmuka Sistem
 
-#### A. Katalog Endpoint REST API Inti (`/api/v1`)
-- **Autentikasi & Identitas:** `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/otp/send`, `POST /api/v1/users/verify-nik`.
-- **Bursa Hasil Bumi:** `POST /api/v1/harvest/create`, `GET /api/v1/harvest/pekon/:pekonId`, `POST /api/v1/harvest/:id/bid`.
-- **Nebeng-Jastip:** `POST /api/v1/commuter/route`, `GET /api/v1/commuter/active`, `POST /api/v1/commuter/order`.
-- **Mini-Job Inklusif:** `POST /api/v1/mini-job/create`, `GET /api/v1/mini-job/open`, `POST /api/v1/mini-job/:id/claim`.
-- **Validasi Selfie PoW & Kriptografi:** `POST /api/v1/transaction-pow/verify`.
-- **SPK Skor Kredit & BUMDes:** `GET /api/v1/credit-scoring/my-score`, `GET /api/v1/credit-scoring/pekon/:pekonId`, `POST /api/v1/credit-scoring/approve-loan`.
-- **Intervensi Gizi Stunting:** `GET /api/v1/nutrition/packages/:pekonId`, `POST /api/v1/nutrition/redeem`.
+#### A. Katalog Lengkap Endpoint REST API Inti (`/api/v1`)
+Sistem mengimplementasikan 35+ endpoint terstruktur berstandar enterprise yang terbagi dalam 9 kontroler domain:
+
+1. **Modul Autentikasi & Sesi Pengguna (`/auth`):**
+   - `POST /api/v1/auth/register` — Pendaftaran akun warga berbasis NIK, nama, WhatsApp, dan peran.
+   - `POST /api/v1/auth/login` — Autentikasi kredensial (WhatsApp/email + kata sandi Argon2id).
+   - `POST /api/v1/auth/otp/send` — Pemicu kode OTP (Smart Dispatcher: FCM Push ke Mobile, Resend Email ke Web).
+   - `POST /api/v1/auth/otp/verify` — Validasi kode OTP 6-digit dan penerbitan Access Token JWT.
+   - `POST /api/v1/auth/refresh` — Rotasi token JWT otomatis (Mobile Bearer payload / Web HttpOnly Cookie).
+   - `POST /api/v1/auth/logout` — Pencabutan sesi aktif dan penghapusan token.
+   - `GET /api/v1/auth/me` — Membaca profil dan izin pengguna yang sedang terotentikasi.
+
+2. **Modul Manajemen Pengguna & Verifikasi NIK (`/users`):**
+   - `GET /api/v1/users` — Daftar pengguna terdaftar (Filter: Pekon, Role, Status Verifikasi NIK).
+   - `GET /api/v1/users/:id` — Rincian data profil pengguna spesifik.
+   - `PATCH /api/v1/users/:id/verify-nik` — Otorisasi manual verifikasi fisik NIK KTP oleh Admin BUMDes.
+
+3. **Modul Bursa Hasil Bumi & Lelang Panen (`/harvests`):**
+   - `POST /api/v1/harvests/listings` — Publikasi lelang komoditas panen baru oleh petani.
+   - `GET /api/v1/harvests/listings` — Katalog hasil panen aktif dengan filter pekon dan komoditas.
+   - `GET /api/v1/harvests/listings/:id` — Rincian listing panen dan histori penawaran (*bids*).
+   - `POST /api/v1/harvests/listings/:id/bids` — Pengajuan tawaran harga beli oleh pengepul resmi.
+   - `PATCH /api/v1/harvests/listings/:id/bids/:bidId/accept` — Persetujuan penawaran terbaik oleh petani (Deal Lock).
+
+4. **Modul Nebeng-Jastip Logistik Komuter (`/commuters`):**
+   - `POST /api/v1/commuters/routes/start` — Pembukaan rute komuter baru oleh kurir warga pekon.
+   - `GET /api/v1/commuters/routes/nearby` — Pencarian komuter aktif dalam radius spasial (10/25/50 km via PostGIS).
+   - `GET /api/v1/commuters/routes/my-active` — Memeriksa status rute komuter aktif pengguna saat ini.
+   - `POST /api/v1/commuters/routes/:routeId/ping` — Pembaruan berkala titik koordinat GPS komuter (interval 15s).
+   - `POST /api/v1/commuters/routes/:routeId/orders` — Pemesanan penitipan barang searah oleh warga.
+   - `PATCH /api/v1/commuters/orders/:orderId/accept` — Penerimaan pesanan titipan oleh kurir komuter.
+   - `POST /api/v1/commuters/routes/:routeId/finish` — Penyelesaian rute dan penutupan penugasan jastip.
+
+5. **Modul Bursa Kerja Mikro Inklusif (`/mini-jobs`):**
+   - `POST /api/v1/mini-jobs` — Publikasi lowongan kerja mikro harian oleh majikan/UMKM desa.
+   - `GET /api/v1/mini-jobs` — Daftar bursa kerja aktif (Filter tripartit: `ALL`, `DISABILITY_FRIENDLY`, `OPEN`).
+   - `GET /api/v1/mini-jobs/:id` — Rincian deskripsi pekerjaan, upah, dan lokasi tugas.
+   - `POST /api/v1/mini-jobs/:id/claim-disability` — Penguncian otomatis kerja difabel (*Auto-Accept Lock* `FOR UPDATE NOWAIT`).
+   - `PATCH /api/v1/mini-jobs/:id/complete` — Konfirmasi ketuntasan kerja fisik sebelum verifikasi selfie.
+
+6. **Modul Transaksi Terpadu & Bukti Kerja Selfie PoW (`/transactions`):**
+   - `GET /api/v1/transactions` — Riwayat transaksi terpadu lintas modul (Jastip, Panen, Mini-Job).
+   - `GET /api/v1/transactions/:id` — Status dan rekam jejak transaksi terpadu spesifik.
+   - `POST /api/v1/transactions/:id/selfie-pow` — Unggah dan verifikasi kriptografis foto Selfie PoW (Direct-Camera, Geotag, SHA-256).
+   - `GET /api/v1/transactions/:id/selfie-pow` — Tinjauan visual metadata dan citra bukti kerja tersimpan di R2 Storage.
+
+7. **Modul Dompet Pekon & Buku Besar Ganda (`/wallets`):**
+   - `GET /api/v1/wallets/me` — Membaca saldo kas tunai mikro (IDR), Poin Gizi, dan riwayat 20 mutasi buku besar.
+   - `GET /api/v1/wallets/pekon/:pekonId/stats` — Agregat perputaran saldo kas dan poin reputasi per pekon.
+   - `POST /api/v1/wallets/transfer-idr` — Transfer saldo kas mikro antar-warga pekon (terlindungi idempotensi).
+
+8. **Modul SPK Pemeringkatan Kredit & Modal BUMDes (`/credit-scoring`):**
+   - `GET /api/v1/credit-scoring/me` — Skor kredit $S_{kredit}$ personal, 5 komponen bobot, dan capaian Grade kelayakan.
+   - `GET /api/v1/credit-scoring/pekon/:pekonId` — Rekapitulasi pemeringkatan kredit warga di bawah naungan BUMDes.
+   - `POST /api/v1/credit-scoring/recommendations/:id/approve` — Persetujuan dan pencairan pinjaman modal produktif Rp1.500.000 tanpa agunan.
+
+9. **Modul Intervensi Nutrisi & Penanganan Stunting (`/nutrition`):**
+   - `GET /api/v1/nutrition/packages` — Katalog 15 paket pangan bergizi lokal se-Kabupaten Pringsewu.
+   - `POST /api/v1/nutrition/packages` — Pendaftaran paket pangan gizi baru oleh pengurus BUMDes.
+   - `POST /api/v1/nutrition/packages/:id/redeem` — Penukaran Poin Gizi menjadi paket pangan hewani anti-stunting.
+   - `GET /api/v1/nutrition/redemptions/me` — Riwayat klaim paket gizi oleh keluarga warga.
+   - `GET /api/v1/nutrition/redemptions/pekon/:pekonId` — Rekapitulasi distribusi paket stunting untuk pelaporan BAPPERIDA.
 
 #### B. Skema Basis Data Relasional (Model Data Utama)
-Sistem menggunakan 14 model relasional utama yang saling terhubung dalam integritas referensial penuh: `Pekon`, `User`, `UserSession`, `Wallet`, `LedgerEntry`, `HarvestListing`, `HarvestBid`, `CollectorReferral`, `CommuterRoute`, `JastipOrder`, `MiniJob`, `UnifiedTransaction`, `SelfieProofOfWork`, `CreditScoreSnapshot`, `LoanRecommendation`, `NutritionPackage`, dan `NutritionRedemption`.
+Sistem menggunakan 17 model relasional utama yang saling terhubung dalam integritas referensial penuh di `schema.prisma`: `Pekon`, `User`, `UserSession`, `Wallet`, `LedgerEntry`, `HarvestListing`, `HarvestBid`, `CollectorReferral`, `CommuterRoute`, `JastipOrder`, `MiniJob`, `UnifiedTransaction`, `SelfieProofOfWork`, `CreditScoreSnapshot`, `LoanRecommendation`, `NutritionPackage`, dan `NutritionRedemption`.
 
 ---
 
@@ -660,9 +777,9 @@ journey
     *"Pada lapisan web dashboard, dikembangkan antarmuka berbasis Next.js untuk pengelola BUMDes dalam memvalidasi identitas warga dan menyetujui pembiayaan mikro, serta portal eksekutif bagi BAPPERIDA untuk memantau sebaran risiko stunting dan rekam audit keuangan desa secara transparan."*
 
 * **Timecode: 01:05 – 01:25 (20 Detik)**
-  - **Visual:** Mockup ponsel pintar menampilkan aplikasi React Native Expo. Tampilan antarmuka kontras tinggi dengan fitur pembaca suara *TalkBack* aktif, penelusuran peta komuter, dan antarmuka kamera bukti kerja ber-watermark.
+  - **Visual:** Mockup ponsel pintar menampilkan aplikasi React Native Expo SDK 58. Animasi Lottie splash screen bertransisi mulus ke 4-slide onboarding kapsuler Figma (`node-id=15:341`). Tampilan antarmuka PanelUI modern dengan font Geist No-Fake-Bold, navigasi floating island 4-tab (Komuter, Bursa, Kamera PoW, Dompet), kompatibilitas audio *Android TalkBack*, pelacakan rute komuter real-time, dan reticle bidikan kamera bukti kerja ber-watermark.
   - **On-Screen Text (OST):**  
-    *Tahap 3: Klien Mobile Warga Ramah Disabilitas (React Native Expo)*  
+    *Tahap 3: Klien Mobile Warga Ramah Disabilitas (React Native Expo SDK 58)*  
     *• Aksesibilitas TalkBack • Direct-Camera PoW • Offline-First SQLite*
   - **Audio / SFX:** Suara simulasi audio *talkback voice* pendek: *"Tombol Ambil Tugas Mini-Job Terpilih"*, diiringi melodi teknologi ceria.
   - **Voice Over (VO):**  
@@ -759,5 +876,5 @@ journey
 ---
 
 *Laporan Inovasi ini disusun dengan penuh tanggung jawab, integritas ilmiah, dan dedikasi bagi kemajuan teknologi dan ekonomi kerakyatan Kabupaten Pringsewu.*  
-**Pringsewu, Oktober 2026**  
+**Pringsewu, November 2026**  
 **Tim Inovator KompasIptek (JEJARING-SEWU / SINERGI-PEKON)**

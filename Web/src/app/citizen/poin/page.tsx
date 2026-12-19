@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogContent,
@@ -68,8 +69,8 @@ const CATALOG: NutritionCatalogItem[] = [
 
 export default function CitizenPoinPage() {
   const { user } = useAuth();
-  const { data: myWallet, refetch: refetchWallet } = useMyWallet();
-  const { data: realPackages, refetch: refetchPackages } = useNutritionPackages();
+  const { data: myWallet, isLoading: isLoadingWallet, refetch: refetchWallet } = useMyWallet();
+  const { data: realPackages, isLoading: isLoadingPackages, refetch: refetchPackages } = useNutritionPackages();
   const { redeemPackage, isRedeeming } = useNutritionActions();
   const [points, setPoints] = useState<number>(Number(myWallet?.pointsBalance || user.wallet?.pointsBalance || 185));
   const [catalog, setCatalog] = useState<NutritionCatalogItem[]>(CATALOG);
@@ -82,7 +83,7 @@ export default function CitizenPoinPage() {
     if (myWallet?.pointsBalance !== undefined) {
       setPoints(Number(myWallet.pointsBalance));
     }
-  }, [myWallet]);
+  }, [myWallet?.pointsBalance]);
 
   React.useEffect(() => {
     if (realPackages && realPackages.length > 0) {
@@ -151,8 +152,14 @@ export default function CitizenPoinPage() {
                 Saldo Poin Kebaikan Anda
               </span>
               <div className="text-3xl font-extrabold text-foreground font-mono flex items-baseline gap-2">
-                <span>{points}</span>
-                <span className="text-sm font-semibold text-amber-500">Poin Aktif</span>
+                {isLoadingWallet ? (
+                  <Skeleton className="h-9 w-28" />
+                ) : (
+                  <>
+                    <span>{points}</span>
+                    <span className="text-sm font-semibold text-amber-500">Poin Aktif</span>
+                  </>
+                )}
               </div>
             </div>
             <div className="text-xs text-muted-foreground sm:max-w-xs text-left sm:text-right">
@@ -163,50 +170,64 @@ export default function CitizenPoinPage() {
 
         {/* Catalog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {catalog.map((pkg) => {
-            const canAfford = points >= pkg.pointsCost;
-            return (
-              <Card key={pkg.id} className="border-border/60 bg-card/60 flex flex-col justify-between">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between">
-                    <Badge
-                      variant="outline"
-                      className="text-xs font-mono font-bold text-amber-500 border-amber-500/40 bg-amber-500/5 gap-1"
-                    >
-                      <Coins className="h-3.5 w-3.5" />
-                      {pkg.pointsCost} Pts
-                    </Badge>
-                    <span className="text-[10px] text-muted-foreground">Stok: {pkg.availableStock}</span>
-                  </div>
-                  <CardTitle className="text-sm font-bold text-foreground mt-2 leading-tight">
-                    {pkg.name}
-                  </CardTitle>
-                  <CardDescription className="text-xs text-muted-foreground mt-1">
-                    {pkg.description}
-                  </CardDescription>
-                </CardHeader>
-
-                <CardContent className="pt-0">
-                  <Button
-                    size="sm"
-                    disabled={!canAfford}
-                    className={`w-full text-xs h-9 font-medium gap-1.5 ${
-                      canAfford
-                        ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                        : "bg-muted text-muted-foreground"
-                    }`}
-                    onClick={() => {
-                      setSelectedPkg(pkg);
-                      setConfirmOpen(true);
-                    }}
-                  >
-                    <PackageCheck className="h-4 w-4" />
-                    <span>{canAfford ? "Tukar Paket Ini" : "Poin Belum Cukup"}</span>
-                  </Button>
-                </CardContent>
+          {isLoadingPackages ? (
+            Array.from({ length: 3 }).map((_, i) => (
+              <Card key={`skeleton-pkg-${i}`} className="border-border/60 bg-card/60 p-5 space-y-4">
+                <div className="flex justify-between items-center">
+                  <Skeleton className="h-5 w-16" />
+                  <Skeleton className="h-4 w-14" />
+                </div>
+                <Skeleton className="h-5 w-3/4" />
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-9 w-full" />
               </Card>
-            );
-          })}
+            ))
+          ) : (
+            catalog.map((pkg) => {
+              const canAfford = points >= pkg.pointsCost;
+              return (
+                <Card key={pkg.id} className="border-border/60 bg-card/60 flex flex-col justify-between">
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center justify-between">
+                      <Badge
+                        variant="outline"
+                        className="text-xs font-mono font-bold text-amber-500 border-amber-500/40 bg-amber-500/5 gap-1"
+                      >
+                        <Coins className="h-3.5 w-3.5" />
+                        {pkg.pointsCost} Pts
+                      </Badge>
+                      <span className="text-[10px] text-muted-foreground">Stok: {pkg.availableStock}</span>
+                    </div>
+                    <CardTitle className="text-sm font-bold text-foreground mt-2 leading-tight">
+                      {pkg.name}
+                    </CardTitle>
+                    <CardDescription className="text-xs text-muted-foreground mt-1">
+                      {pkg.description}
+                    </CardDescription>
+                  </CardHeader>
+
+                  <CardContent className="pt-0">
+                    <Button
+                      size="sm"
+                      disabled={!canAfford}
+                      className={`w-full text-xs h-9 font-medium gap-1.5 ${
+                        canAfford
+                          ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                          : "bg-muted text-muted-foreground"
+                      }`}
+                      onClick={() => {
+                        setSelectedPkg(pkg);
+                        setConfirmOpen(true);
+                      }}
+                    >
+                      <PackageCheck className="h-4 w-4" />
+                      <span>{canAfford ? "Tukar Paket Ini" : "Poin Belum Cukup"}</span>
+                    </Button>
+                  </CardContent>
+                </Card>
+              );
+            })
+          )}
         </div>
       </div>
 

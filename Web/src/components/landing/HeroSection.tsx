@@ -11,7 +11,7 @@ export function HeroSection() {
       <div className="absolute top-10 left-1/2 -translate-x-1/2 -z-10 h-[480px] w-[750px] rounded-full bg-emerald-500/10 dark:bg-[#00F2A9]/10 blur-[140px] pointer-events-none" />
 
       {/* Handshake Background Image */}
-      <div className="absolute inset-x-0 -top-[360px] z-0 pointer-events-none flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-x-0 -top-75 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
         <div className="relative flex items-center justify-center w-full h-full opacity-20 dark:opacity-40 transition-opacity">
           <Image
             src="/Bg demo.png"
@@ -26,7 +26,6 @@ export function HeroSection() {
 
       {/* Main Content with relative z-10 */}
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-32 text-center space-y-8">
-
         {/* Bold Punchy Typography (#1:68) */}
         <div className="space-y-4 max-w-4xl mx-auto">
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.025em] text-slate-900 dark:text-[#DFE2EB] leading-[1.18] transition-colors">
@@ -38,7 +37,9 @@ export function HeroSection() {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-[#B9CBBF] leading-relaxed max-w-[728px] mx-auto pt-2 transition-colors">
-            Ubah cara perputaran rupiah, timbangan hasil bumi, dan gotong royong antar warga. Transparan, terdesentralisasi, tanpa potongan rentenir, dan langsung cair ke kas mandiri.
+            Ubah cara perputaran rupiah, timbangan hasil bumi, dan gotong royong
+            antar warga. Transparan, terdesentralisasi, tanpa potongan rentenir,
+            dan langsung cair ke kas mandiri.
           </p>
         </div>
 
@@ -62,7 +63,6 @@ export function HeroSection() {
             <span>Lihat Carta Warga</span>
           </a>
         </div>
-
       </div>
     </section>
   );

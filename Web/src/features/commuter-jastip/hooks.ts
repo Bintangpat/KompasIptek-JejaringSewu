@@ -6,11 +6,13 @@ import { commuterApi } from "./api";
 import { StartRoutePayload, NearbyRoutesParams, CreateJastipOrderPayload } from "./types";
 import { CommuterRoute, JastipOrder } from "@/types";
 
+const EMPTY_ROUTES: CommuterRoute[] = [];
+
 export function useNearbyRoutes(params: NearbyRoutesParams, enabled = true) {
   return useApiQuery<CommuterRoute[]>("/commuters/routes/nearby", {
     enabled,
     params,
-    fallbackData: [],
+    fallbackData: EMPTY_ROUTES,
   });
 }
 

@@ -22,6 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogContent,
@@ -126,7 +127,7 @@ const INITIAL_VERIFICATIONS: VerificationItem[] = [
 
 export default function VerifikasiNikPage() {
   const { activePekon } = useAuth();
-  const { data: unverifiedList, refetch: refetchUnverified } = useUnverifiedCitizens(activePekon.id);
+  const { data: unverifiedList, isLoading, refetch: refetchUnverified } = useUnverifiedCitizens(activePekon.id);
   const { verifyNik, isVerifyingNik } = useUserWalletActions();
   const [data, setData] = useState<VerificationItem[]>(INITIAL_VERIFICATIONS);
   const [filterStatus, setFilterStatus] = useState<string>("ALL");
@@ -265,55 +266,71 @@ export default function VerifikasiNikPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredData.map((item) => (
-                    <TableRow key={item.id}>
-                      <TableCell className="text-xs font-semibold text-foreground">
-                        {item.fullName}
-                      </TableCell>
-                      <TableCell className="font-mono text-xs text-muted-foreground flex items-center gap-1.5">
-                        <Lock className="h-3 w-3 text-primary/70" />
-                        {item.maskedNik}
-                      </TableCell>
-                      <TableCell className="text-xs">
-                        <Badge variant="outline" className="text-[10px] font-normal border-border/80">
-                          {item.vulnerability}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-xs font-mono">{item.phoneNumber}</TableCell>
-                      <TableCell className="text-xs">
-                        {item.status === "VERIFIED" && (
-                          <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
-                            Terverifikasi
-                          </Badge>
-                        )}
-                        {item.status === "PENDING" && (
-                          <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
-                            Menunggu Review
-                          </Badge>
-                        )}
-                        {item.status === "REJECTED" && (
-                          <Badge className="bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30 text-[10px]">
-                            Ditolak
-                          </Badge>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{item.submittedAt}</TableCell>
-                      <TableCell className="text-xs text-right">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 text-xs gap-1 hover:bg-primary/10 hover:text-primary"
-                          onClick={() => {
-                            setSelectedItem(item);
-                            setDetailModalOpen(true);
-                          }}
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          <span>Review</span>
-                        </Button>
+                  {isLoading ? (
+                    Array.from({ length: 4 }).map((_, idx) => (
+                      <TableRow key={idx}>
+                        <TableCell colSpan={7}>
+                          <Skeleton className="h-8 w-full rounded-md" />
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : filteredData.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={7} className="text-center py-6 text-muted-foreground text-xs">
+                        Tidak ada permohonan verifikasi NIK yang ditemukan.
                       </TableCell>
                     </TableRow>
-                  ))}
+                  ) : (
+                    filteredData.map((item) => (
+                      <TableRow key={item.id}>
+                        <TableCell className="text-xs font-semibold text-foreground">
+                          {item.fullName}
+                        </TableCell>
+                        <TableCell className="font-mono text-xs text-muted-foreground flex items-center gap-1.5">
+                          <Lock className="h-3 w-3 text-primary/70" />
+                          {item.maskedNik}
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          <Badge variant="outline" className="text-[10px] font-normal border-border/80">
+                            {item.vulnerability}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-xs font-mono">{item.phoneNumber}</TableCell>
+                        <TableCell className="text-xs">
+                          {item.status === "VERIFIED" && (
+                            <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
+                              Terverifikasi
+                            </Badge>
+                          )}
+                          {item.status === "PENDING" && (
+                            <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
+                              Menunggu Review
+                            </Badge>
+                          )}
+                          {item.status === "REJECTED" && (
+                            <Badge className="bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30 text-[10px]">
+                              Ditolak
+                            </Badge>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-xs text-muted-foreground">{item.submittedAt}</TableCell>
+                        <TableCell className="text-xs text-right">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 text-xs gap-1 hover:bg-primary/10 hover:text-primary"
+                            onClick={() => {
+                              setSelectedItem(item);
+                              setDetailModalOpen(true);
+                            }}
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            <span>Review</span>
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
                 </TableBody>
               </Table>
             </div>

@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogContent,
@@ -89,7 +90,7 @@ const INITIAL_TRIPS: JastipTripItem[] = [
 
 export default function CitizenJastipPage() {
   const { activePekon } = useAuth();
-  const { data: realRoutes, refetch: refetchRoutes } = useNearbyRoutes(
+  const { data: realRoutes, isLoading: isLoadingRoutes, refetch: refetchRoutes } = useNearbyRoutes(
     { lat: Number(activePekon.latitude), lng: Number(activePekon.longitude) },
     Boolean(activePekon.latitude)
   );
@@ -207,7 +208,21 @@ export default function CitizenJastipPage() {
 
         {/* Trips Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {trips.map((trip) => (
+          {isLoadingRoutes ? (
+            Array.from({ length: 3 }).map((_, i) => (
+              <Card key={`skeleton-jastip-${i}`} className="border-border/60 bg-card/60 p-5 space-y-4">
+                <div className="flex justify-between items-center">
+                  <Skeleton className="h-5 w-20" />
+                  <Skeleton className="h-4 w-16" />
+                </div>
+                <Skeleton className="h-5 w-3/4" />
+                <Skeleton className="h-4 w-1/2" />
+                <Skeleton className="h-24 w-full rounded-lg" />
+                <Skeleton className="h-8 w-full" />
+              </Card>
+            ))
+          ) : (
+            trips.map((trip) => (
             <Card key={trip.id} className="border-border/60 bg-card/60 flex flex-col justify-between">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
@@ -265,7 +280,7 @@ export default function CitizenJastipPage() {
                 </Button>
               </CardContent>
             </Card>
-          ))}
+          )))}
         </div>
       </div>
 

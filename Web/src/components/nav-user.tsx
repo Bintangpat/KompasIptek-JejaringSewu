@@ -31,6 +31,7 @@ import {
   ShieldCheckIcon,
   ShieldAlertIcon,
   RepeatIcon,
+  LogOutIcon,
 } from "lucide-react";
 
 export function NavUser({
@@ -43,7 +44,7 @@ export function NavUser({
   };
 }) {
   const { isMobile } = useSidebar();
-  const { user: authUser, activeRole, switchRole } = useAuth();
+  const { user: authUser, activeRole, logout } = useAuth();
 
   const getInitials = (name: string) => {
     return name
@@ -101,7 +102,7 @@ export function NavUser({
           </DropdownMenuTrigger>
 
           <DropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-64 rounded-xl p-2 shadow-xl border border-border/60"
+            className="w-64 min-w-64 rounded-xl p-2 shadow-xl border border-border/60 bg-popover"
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={8}
@@ -147,63 +148,14 @@ export function NavUser({
 
             <DropdownMenuSeparator />
 
-            {/* Quick Role Switcher */}
-            <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground px-2 py-1">
-              Ganti Peran Akun (Zero-Auth):
-            </DropdownMenuLabel>
-            <DropdownMenuGroup>
-              <DropdownMenuItem
-                className="cursor-pointer text-xs flex items-center justify-between"
-                onClick={() => switchRole("SUPER_ADMIN")}
-              >
-                <div className="flex items-center gap-2">
-                  <ShieldAlertIcon className="h-3.5 w-3.5 text-rose-500" />
-                  <span>Super Admin</span>
-                </div>
-                {activeRole === "SUPER_ADMIN" && (
-                  <Badge variant="outline" className="text-[10px] h-4 text-rose-500 border-rose-500">Aktif</Badge>
-                )}
-              </DropdownMenuItem>
-
-              <DropdownMenuItem
-                className="cursor-pointer text-xs flex items-center justify-between"
-                onClick={() => switchRole("ADMIN_BUMDES")}
-              >
-                <div className="flex items-center gap-2">
-                  <ShieldCheckIcon className="h-3.5 w-3.5 text-emerald-500" />
-                  <span>BUMDes Pekon</span>
-                </div>
-                {activeRole === "ADMIN_BUMDES" && (
-                  <Badge variant="outline" className="text-[10px] h-4 text-emerald-500 border-emerald-500">Aktif</Badge>
-                )}
-              </DropdownMenuItem>
-
-              <DropdownMenuItem
-                className="cursor-pointer text-xs flex items-center justify-between"
-                onClick={() => switchRole("ADMIN_BAPPERIDA")}
-              >
-                <div className="flex items-center gap-2">
-                  <CircleUserRoundIcon className="h-3.5 w-3.5 text-cyan-500" />
-                  <span>BAPPERIDA Regional</span>
-                </div>
-                {activeRole === "ADMIN_BAPPERIDA" && (
-                  <Badge variant="outline" className="text-[10px] h-4 text-cyan-500 border-cyan-500">Aktif</Badge>
-                )}
-              </DropdownMenuItem>
-
-              <DropdownMenuItem
-                className="cursor-pointer text-xs flex items-center justify-between"
-                onClick={() => switchRole("WARGA")}
-              >
-                <div className="flex items-center gap-2">
-                  <RepeatIcon className="h-3.5 w-3.5 text-amber-500" />
-                  <span>Warga Desa / UMKM</span>
-                </div>
-                {activeRole === "WARGA" && (
-                  <Badge variant="outline" className="text-[10px] h-4 text-amber-500 border-amber-500">Aktif</Badge>
-                )}
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
+            {/* Tombol Logout Tunggal */}
+            <DropdownMenuItem
+              className="cursor-pointer text-xs flex items-center gap-2 text-destructive focus:bg-destructive/10 focus:text-destructive dark:focus:bg-destructive/20 font-medium py-2"
+              onClick={() => logout()}
+            >
+              <LogOutIcon className="h-4 w-4" />
+              <span>Keluar (Logout)</span>
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>

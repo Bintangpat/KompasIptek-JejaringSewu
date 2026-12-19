@@ -6,16 +6,19 @@ import { harvestApi } from "./api";
 import { CreateHarvestPayload, PlaceBidPayload, AcceptBidResult } from "./types";
 import { HarvestListing, UserProfile } from "@/types";
 
+const EMPTY_LISTINGS: HarvestListing[] = [];
+const EMPTY_COLLECTORS: UserProfile[] = [];
+
 export function useHarvestListings(params?: { pekonId?: string; commodityName?: string; status?: string }) {
   return useApiQuery<HarvestListing[]>("/harvests/listings", {
     params,
-    fallbackData: [],
+    fallbackData: EMPTY_LISTINGS,
   });
 }
 
 export function useTrustedCollectors() {
   return useApiQuery<UserProfile[]>("/harvests/collectors/trusted", {
-    fallbackData: [],
+    fallbackData: EMPTY_COLLECTORS,
   });
 }
 

@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -95,7 +96,7 @@ const INITIAL_COMMODITIES: CommodityItem[] = [
 
 export default function CitizenBursaPage() {
   const { activePekon } = useAuth();
-  const { data: realListings, refetch: refetchListings } = useHarvestListings({ pekonId: activePekon.id });
+  const { data: realListings, isLoading, refetch: refetchListings } = useHarvestListings({ pekonId: activePekon.id });
   const { createListing, isCreating } = useHarvestActions();
   const [commodities, setCommodities] = useState<CommodityItem[]>(INITIAL_COMMODITIES);
   const [modalOpen, setModalOpen] = useState(false);
@@ -190,7 +191,19 @@ export default function CitizenBursaPage() {
 
         {/* Commodity Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {commodities.map((item) => {
+          {isLoading ? (
+            <>
+              <Skeleton className="h-64 w-full rounded-xl" />
+              <Skeleton className="h-64 w-full rounded-xl" />
+              <Skeleton className="h-64 w-full rounded-xl" />
+              <Skeleton className="h-64 w-full rounded-xl" />
+            </>
+          ) : commodities.length === 0 ? (
+            <div className="col-span-4 text-center py-10 text-muted-foreground text-xs">
+              Belum ada komoditas hasil bumi terdaftar di bursa pekon ini.
+            </div>
+          ) : (
+            commodities.map((item) => {
             const margin = item.pricePerKg - item.marketPricePerKg;
             return (
               <Card key={item.id} className="border-border/60 bg-card/60 flex flex-col justify-between">
@@ -246,7 +259,7 @@ export default function CitizenBursaPage() {
                 </CardContent>
               </Card>
             );
-          })}
+          }))}
         </div>
       </div>
 

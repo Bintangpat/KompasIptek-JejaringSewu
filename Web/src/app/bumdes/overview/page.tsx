@@ -24,6 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Users,
   Wallet,
@@ -136,59 +137,70 @@ export default function BumdesOverviewPage() {
 
         {/* 4 KPI Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="border-border/60 bg-card/60 backdrop-blur-xs">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground">Warga Terdaftar</CardTitle>
-              <Users className="h-4 w-4 text-emerald-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold tracking-tight text-foreground">{(activePekon.totalWarga || 1420).toLocaleString("id-ID")}</div>
-              <div className="flex items-center gap-1.5 mt-1">
-                <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-emerald-500/40 text-emerald-600 dark:text-emerald-400">
-                  98% NIK Terverifikasi
-                </Badge>
-              </div>
-            </CardContent>
-          </Card>
+          {isLoadingTxs ? (
+            <>
+              <Skeleton className="h-28 w-full rounded-xl" />
+              <Skeleton className="h-28 w-full rounded-xl" />
+              <Skeleton className="h-28 w-full rounded-xl" />
+              <Skeleton className="h-28 w-full rounded-xl" />
+            </>
+          ) : (
+            <>
+              <Card className="border-border/60 bg-card/60 backdrop-blur-xs">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">Warga Terdaftar</CardTitle>
+                  <Users className="h-4 w-4 text-emerald-500" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold tracking-tight text-foreground">{(activePekon.totalWarga || 1420).toLocaleString("id-ID")}</div>
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-emerald-500/40 text-emerald-600 dark:text-emerald-400">
+                      98% NIK Terverifikasi
+                    </Badge>
+                  </div>
+                </CardContent>
+              </Card>
 
-          <Card className="border-border/60 bg-card/60 backdrop-blur-xs">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground">Transaksi Sirkular</CardTitle>
-              <Wallet className="h-4 w-4 text-cyan-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold tracking-tight text-foreground">Rp 48.500.000</div>
-              <div className="flex items-center gap-1.5 mt-1 text-[11px] text-emerald-500 font-medium">
-                +14.2% dari bulan lalu
-              </div>
-            </CardContent>
-          </Card>
+              <Card className="border-border/60 bg-card/60 backdrop-blur-xs">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">Transaksi Sirkular</CardTitle>
+                  <Wallet className="h-4 w-4 text-cyan-500" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold tracking-tight text-foreground">Rp 48.500.000</div>
+                  <div className="flex items-center gap-1.5 mt-1 text-[11px] text-emerald-500 font-medium">
+                    +14.2% dari bulan lalu
+                  </div>
+                </CardContent>
+              </Card>
 
-          <Card className="border-border/60 bg-card/60 backdrop-blur-xs">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground">Rekomendasi Grade A</CardTitle>
-              <Scale className="h-4 w-4 text-amber-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold tracking-tight text-foreground">{(activePekon.totalLoansApproved || 18)} Warga</div>
-              <div className="flex items-center gap-1.5 mt-1 text-[11px] text-muted-foreground">
-                Plafon Rp 1.500.000 tanpa agunan
-              </div>
-            </CardContent>
-          </Card>
+              <Card className="border-border/60 bg-card/60 backdrop-blur-xs">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">Rekomendasi Grade A</CardTitle>
+                  <Scale className="h-4 w-4 text-amber-500" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold tracking-tight text-foreground">{(activePekon.totalLoansApproved || 18)} Warga</div>
+                  <div className="flex items-center gap-1.5 mt-1 text-[11px] text-muted-foreground">
+                    Plafon Rp 1.500.000 tanpa agunan
+                  </div>
+                </CardContent>
+              </Card>
 
-          <Card className="border-border/60 bg-card/60 backdrop-blur-xs">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground">Stok Paket Gizi</CardTitle>
-              <Apple className="h-4 w-4 text-rose-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold tracking-tight text-foreground">85 Paket</div>
-              <div className="flex items-center gap-1.5 mt-1 text-[11px] text-rose-500 font-medium">
-                {(activePekon.stuntingRiskCount || 14)} Balita dalam pantauan
-              </div>
-            </CardContent>
-          </Card>
+              <Card className="border-border/60 bg-card/60 backdrop-blur-xs">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-xs font-medium text-muted-foreground">Stok Paket Gizi</CardTitle>
+                  <Apple className="h-4 w-4 text-rose-500" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold tracking-tight text-foreground">85 Paket</div>
+                  <div className="flex items-center gap-1.5 mt-1 text-[11px] text-rose-500 font-medium">
+                    {(activePekon.stuntingRiskCount || 14)} Balita dalam pantauan
+                  </div>
+                </CardContent>
+              </Card>
+            </>
+          )}
         </div>
 
         {/* Chart & Quick Actions Grid */}
@@ -268,33 +280,49 @@ export default function BumdesOverviewPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {recentTransactions.map((trx) => (
-                    <TableRow key={trx.id}>
-                      <TableCell className="font-mono text-xs font-medium text-foreground">{trx.id}</TableCell>
-                      <TableCell className="text-xs">
-                        <Badge variant="secondary" className="text-[10px]">
-                          {trx.modul}
-                        </Badge>
+                  {isLoadingTxs ? (
+                    Array.from({ length: 5 }).map((_, idx) => (
+                      <TableRow key={idx}>
+                        <TableCell colSpan={7}>
+                          <Skeleton className="h-8 w-full rounded-md" />
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : recentTransactions.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={7} className="text-center py-6 text-muted-foreground text-xs">
+                        Belum ada transaksi di pekon ini.
                       </TableCell>
-                      <TableCell className="text-xs font-medium">{trx.warga}</TableCell>
-                      <TableCell className="text-xs font-semibold text-foreground">{trx.nominal}</TableCell>
-                      <TableCell className="text-xs font-medium text-amber-500">{trx.poin}</TableCell>
-                      <TableCell className="text-xs">
-                        {trx.statusPoW === "VERIFIED_GEOTAG" ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-emerald-500">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            GPS Valid (Radius 15m)
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-amber-500">
-                            <Clock className="h-3.5 w-3.5" />
-                            Menunggu Review
-                          </span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-xs text-right text-muted-foreground">{trx.waktu}</TableCell>
                     </TableRow>
-                  ))}
+                  ) : (
+                    recentTransactions.map((trx) => (
+                      <TableRow key={trx.id}>
+                        <TableCell className="font-mono text-xs font-medium text-foreground">{trx.id}</TableCell>
+                        <TableCell className="text-xs">
+                          <Badge variant="secondary" className="text-[10px]">
+                            {trx.modul}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-xs font-medium">{trx.warga}</TableCell>
+                        <TableCell className="text-xs font-semibold text-foreground">{trx.nominal}</TableCell>
+                        <TableCell className="text-xs font-medium text-amber-500">{trx.poin}</TableCell>
+                        <TableCell className="text-xs">
+                          {trx.statusPoW === "VERIFIED_GEOTAG" ? (
+                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-500">
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              GPS Valid (Radius 15m)
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-[11px] text-amber-500">
+                              <Clock className="h-3.5 w-3.5" />
+                              Menunggu Review
+                            </span>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-xs text-right text-muted-foreground">{trx.waktu}</TableCell>
+                      </TableRow>
+                    ))
+                  )}
                 </TableBody>
               </Table>
             </div>

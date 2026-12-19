@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import {
   Briefcase,
@@ -73,7 +74,7 @@ const INITIAL_CITIZEN_JOBS: CitizenJobItem[] = [
 
 export default function CitizenMiniJobPage() {
   const { activePekon, user } = useAuth();
-  const { data: realJobs, refetch: refetchJobs } = useMiniJobs();
+  const { data: realJobs, isLoading: isLoadingJobs, refetch: refetchJobs } = useMiniJobs();
   const { claimJob, isClaiming } = useMiniJobActions();
   const [jobs, setJobs] = useState<CitizenJobItem[]>(INITIAL_CITIZEN_JOBS);
 
@@ -143,77 +144,92 @@ export default function CitizenMiniJobPage() {
 
         {/* Jobs Feed Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {jobs.map((job) => (
-            <Card key={job.id} className="border-border/60 bg-card/60 flex flex-col justify-between">
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between">
-                  {job.isDisabilityFriendly ? (
-                    <Badge variant="outline" className="text-[10px] text-emerald-600 dark:text-emerald-400 border-emerald-500/40 bg-emerald-500/10 gap-1">
-                      <Accessibility className="h-3 w-3" />
-                      Inklusif & Ramah Disabilitas
-                    </Badge>
-                  ) : (
-                    <Badge variant="outline" className="text-[10px] text-muted-foreground border-border/80">
-                      Fisik Lapangan
-                    </Badge>
-                  )}
-                  <span className="text-[10px] font-mono text-muted-foreground">{job.id}</span>
+          {isLoadingJobs ? (
+            Array.from({ length: 3 }).map((_, i) => (
+              <Card key={`skeleton-job-${i}`} className="border-border/60 bg-card/60 p-5 space-y-4">
+                <div className="flex justify-between items-center">
+                  <Skeleton className="h-5 w-28" />
+                  <Skeleton className="h-4 w-16" />
                 </div>
-                <CardTitle className="text-sm font-bold text-foreground mt-2 leading-tight">
-                  {job.title}
-                </CardTitle>
-                <CardDescription className="text-xs text-muted-foreground">
-                  {job.description}
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="space-y-3 pt-0">
-                <div className="p-2.5 rounded-lg bg-muted/40 border border-border/40 flex items-center justify-between text-xs">
-                  <div>
-                    <span className="text-muted-foreground block text-[11px]">Upah Kas:</span>
-                    <span className="font-bold text-foreground text-sm font-mono">
-                      {formatRupiah(job.rewardCash)}
-                    </span>
+                <Skeleton className="h-5 w-4/5" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-14 w-full rounded-lg" />
+                <Skeleton className="h-8 w-full" />
+              </Card>
+            ))
+          ) : (
+            jobs.map((job) => (
+              <Card key={job.id} className="border-border/60 bg-card/60 flex flex-col justify-between">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between">
+                    {job.isDisabilityFriendly ? (
+                      <Badge variant="outline" className="text-[10px] text-emerald-600 dark:text-emerald-400 border-emerald-500/40 bg-emerald-500/10 gap-1">
+                        <Accessibility className="h-3 w-3" />
+                        Inklusif & Ramah Disabilitas
+                      </Badge>
+                    ) : (
+                      <Badge variant="outline" className="text-[10px] text-muted-foreground border-border/80">
+                        Fisik Lapangan
+                      </Badge>
+                    )}
+                    <span className="text-[10px] font-mono text-muted-foreground">{job.id}</span>
                   </div>
-                  <div className="text-right">
-                    <span className="text-muted-foreground block text-[11px]">Bonus Poin:</span>
-                    <span className="font-bold text-amber-500 text-sm font-mono">
-                      +{job.rewardPoints} Pts
-                    </span>
+                  <CardTitle className="text-sm font-bold text-foreground mt-2 leading-tight">
+                    {job.title}
+                  </CardTitle>
+                  <CardDescription className="text-xs text-muted-foreground">
+                    {job.description}
+                  </CardDescription>
+                </CardHeader>
+
+                <CardContent className="space-y-3 pt-0">
+                  <div className="p-2.5 rounded-lg bg-muted/40 border border-border/40 flex items-center justify-between text-xs">
+                    <div>
+                      <span className="text-muted-foreground block text-[11px]">Upah Kas:</span>
+                      <span className="font-bold text-foreground text-sm font-mono">
+                        {formatRupiah(job.rewardCash)}
+                      </span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-muted-foreground block text-[11px]">Bonus Poin:</span>
+                      <span className="font-bold text-amber-500 text-sm font-mono">
+                        +{job.rewardPoints} Pts
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                {job.status === "OPEN" && (
-                  <Button
-                    size="sm"
-                    className="w-full text-xs h-8 bg-emerald-600 hover:bg-emerald-700 text-white"
-                    onClick={() => handleClaim(job)}
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
-                    <span>Klaim Tugas Ini</span>
-                  </Button>
-                )}
-
-                {job.status === "CLAIMED_BY_ME" && (
-                  <div className="space-y-2">
-                    <Badge className="w-full justify-center bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30 text-xs py-1">
-                      Sedang Anda Kerjakan
-                    </Badge>
+                  {job.status === "OPEN" && (
                     <Button
-                      asChild
                       size="sm"
-                      className="w-full text-xs h-8 bg-primary text-primary-foreground hover:bg-primary/90 gap-1.5"
+                      className="w-full text-xs h-8 bg-emerald-600 hover:bg-emerald-700 text-white"
+                      onClick={() => handleClaim(job)}
                     >
-                      <Link href="/citizen/pow">
-                        <Camera className="h-3.5 w-3.5" />
-                        <span>Kirim Bukti PoW (Kamera)</span>
-                      </Link>
+                      <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
+                      <span>Klaim Tugas Ini</span>
                     </Button>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          ))}
+                  )}
+
+                  {job.status === "CLAIMED_BY_ME" && (
+                    <div className="space-y-2">
+                      <Badge className="w-full justify-center bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30 text-xs py-1">
+                        Sedang Anda Kerjakan
+                      </Badge>
+                      <Button
+                        asChild
+                        size="sm"
+                        className="w-full text-xs h-8 bg-primary text-primary-foreground hover:bg-primary/90 gap-1.5"
+                      >
+                        <Link href="/citizen/pow">
+                          <Camera className="h-3.5 w-3.5" />
+                          <span>Kirim Bukti PoW (Kamera)</span>
+                        </Link>
+                      </Button>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            ))
+          )}
         </div>
       </div>
     </DashboardLayout>

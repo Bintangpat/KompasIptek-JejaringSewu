@@ -26,6 +26,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogContent,
@@ -132,8 +133,8 @@ const INITIAL_REDEMPTIONS: RedemptionItem[] = [
 
 export default function NutritionPage() {
   const { activePekon } = useAuth();
-  const { data: realPackages, refetch: refetchPackages } = useNutritionPackages(activePekon.id);
-  const { data: realRedemptions, refetch: refetchRedemptions } = usePekonRedemptions(activePekon.id);
+  const { data: realPackages, isLoading: isLoadingPkgs, refetch: refetchPackages } = useNutritionPackages(activePekon.id);
+  const { data: realRedemptions, isLoading: isLoadingRdms, refetch: refetchRedemptions } = usePekonRedemptions(activePekon.id);
   const { restockPackage, completeRedemption, isRestocking, isCompletingRedemption } = useNutritionActions();
   const [packages, setPackages] = useState<NutritionPackageItem[]>(INITIAL_PACKAGES);
   const [redemptions, setRedemptions] = useState<RedemptionItem[]>(INITIAL_REDEMPTIONS);
@@ -244,7 +245,18 @@ export default function NutritionPage() {
 
         {/* Package Inventory Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {packages.map((pkg) => {
+          {isLoadingPkgs ? (
+            <>
+              <Skeleton className="h-56 w-full rounded-xl" />
+              <Skeleton className="h-56 w-full rounded-xl" />
+              <Skeleton className="h-56 w-full rounded-xl" />
+            </>
+          ) : packages.length === 0 ? (
+            <div className="col-span-3 text-center py-8 text-muted-foreground text-xs">
+              Belum ada paket nutrisi terdaftar di pekon ini.
+            </div>
+          ) : (
+            packages.map((pkg) => {
             const percentage = Math.round((pkg.stockCount / pkg.maxStock) * 100);
             return (
               <Card key={pkg.id} className="border-border/60 bg-card/60 flex flex-col justify-between">
@@ -291,7 +303,7 @@ export default function NutritionPage() {
                 </CardContent>
               </Card>
             );
-          })}
+          }))}
         </div>
 
         {/* Redemption Queue Table */}
@@ -323,47 +335,63 @@ export default function NutritionPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {redemptions.map((rdm) => (
-                    <TableRow key={rdm.id}>
-                      <TableCell className="font-mono text-xs font-semibold">{rdm.id}</TableCell>
-                      <TableCell className="text-xs font-medium text-foreground">{rdm.wargaName}</TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{rdm.balitaName}</TableCell>
-                      <TableCell className="text-xs font-medium">{rdm.packageName}</TableCell>
-                      <TableCell className="text-xs font-bold text-amber-500 font-mono">
-                        -{rdm.pointsDeducted} Pts
-                      </TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{rdm.redeemedAt}</TableCell>
-                      <TableCell className="text-xs">
-                        {rdm.status === "WAITING_PICKUP" ? (
-                          <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
-                            Siap Diambil
-                          </Badge>
-                        ) : (
-                          <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
-                            Telah Diterima
-                          </Badge>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-xs text-right">
-                        {rdm.status === "WAITING_PICKUP" && (
-                          <Button
-                            size="sm"
-                            className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white gap-1"
-                            onClick={() => handleHandover(rdm)}
-                          >
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            <span>Serah Terima</span>
-                          </Button>
-                        )}
-                        {rdm.status === "COMPLETED" && (
-                          <span className="text-[11px] text-muted-foreground flex items-center justify-end gap-1">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                            Selesai
-                          </span>
-                        )}
+                  {isLoadingRdms ? (
+                    Array.from({ length: 4 }).map((_, idx) => (
+                      <TableRow key={idx}>
+                        <TableCell colSpan={8}>
+                          <Skeleton className="h-8 w-full rounded-md" />
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : redemptions.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={8} className="text-center py-6 text-muted-foreground text-xs">
+                        Belum ada antrean penukaran paket nutrisi.
                       </TableCell>
                     </TableRow>
-                  ))}
+                  ) : (
+                    redemptions.map((rdm) => (
+                      <TableRow key={rdm.id}>
+                        <TableCell className="font-mono text-xs font-semibold">{rdm.id}</TableCell>
+                        <TableCell className="text-xs font-medium text-foreground">{rdm.wargaName}</TableCell>
+                        <TableCell className="text-xs text-muted-foreground">{rdm.balitaName}</TableCell>
+                        <TableCell className="text-xs font-medium">{rdm.packageName}</TableCell>
+                        <TableCell className="text-xs font-bold text-amber-500 font-mono">
+                          -{rdm.pointsDeducted} Pts
+                        </TableCell>
+                        <TableCell className="text-xs text-muted-foreground">{rdm.redeemedAt}</TableCell>
+                        <TableCell className="text-xs">
+                          {rdm.status === "WAITING_PICKUP" ? (
+                            <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
+                              Siap Diambil
+                            </Badge>
+                          ) : (
+                            <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
+                              Telah Diterima
+                            </Badge>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-xs text-right">
+                          {rdm.status === "WAITING_PICKUP" && (
+                            <Button
+                              size="sm"
+                              className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white gap-1"
+                              onClick={() => handleHandover(rdm)}
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              <span>Serah Terima</span>
+                            </Button>
+                          )}
+                          {rdm.status === "COMPLETED" && (
+                            <span className="text-[11px] text-muted-foreground flex items-center justify-end gap-1">
+                              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                              Selesai
+                            </span>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
                 </TableBody>
               </Table>
             </div>

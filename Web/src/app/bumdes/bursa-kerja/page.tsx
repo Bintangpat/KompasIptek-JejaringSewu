@@ -21,6 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogContent,
@@ -113,7 +114,7 @@ const INITIAL_JOBS: MiniJobItem[] = [
 
 export default function BursaKerjaPage() {
   const { activePekon } = useAuth();
-  const { data: realJobs, refetch: refetchJobs } = useMiniJobs();
+  const { data: realJobs, isLoading, refetch: refetchJobs } = useMiniJobs();
   const { createJob, isCreating } = useMiniJobActions();
   const [jobs, setJobs] = useState<MiniJobItem[]>(INITIAL_JOBS);
   const [createModalOpen, setCreateModalOpen] = useState(false);
@@ -263,78 +264,94 @@ export default function BursaKerjaPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {jobs.map((job) => (
-                    <TableRow key={job.id}>
-                      <TableCell className="font-mono text-xs font-semibold">{job.id}</TableCell>
-                      <TableCell className="text-xs">
-                        <div className="font-semibold text-foreground">{job.title}</div>
-                        <div className="text-[10px] text-muted-foreground">{job.category}</div>
-                      </TableCell>
-                      <TableCell className="text-xs font-semibold text-foreground font-mono">
-                        {formatRupiah(job.rewardCash)}
-                      </TableCell>
-                      <TableCell className="text-xs font-bold text-amber-500 font-mono">
-                        +{job.rewardPoints} Pts
-                      </TableCell>
-                      <TableCell className="text-xs">
-                        {job.isDisabilityFriendly ? (
-                          <Badge variant="outline" className="text-[10px] text-emerald-600 dark:text-emerald-400 border-emerald-500/40 bg-emerald-500/10 gap-1">
-                            <Accessibility className="h-3 w-3" />
-                            Ramah Disabilitas
-                          </Badge>
-                        ) : (
-                          <Badge variant="outline" className="text-[10px] text-muted-foreground border-border/80">
-                            Fisik Umum
-                          </Badge>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-xs">
-                        {job.status === "OPEN" && (
-                          <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
-                            Terbuka untuk Diklaim
-                          </Badge>
-                        )}
-                        {job.status === "LOCKED_BY_PRIORITY" && (
-                          <div className="space-y-0.5">
-                            <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px] gap-1">
-                              <Lock className="h-2.5 w-2.5" />
-                              Sedang Dikerjakan
-                            </Badge>
-                            <div className="text-[10px] text-muted-foreground">{job.claimedBy}</div>
-                          </div>
-                        )}
-                        {job.status === "COMPLETED" && (
-                          <div className="space-y-0.5">
-                            <Badge className="bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30 text-[10px]">
-                              Tuntas Selesai
-                            </Badge>
-                            <div className="text-[10px] text-muted-foreground">{job.claimedBy}</div>
-                          </div>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-xs text-right">
-                        {job.status === "LOCKED_BY_PRIORITY" && (
-                          <Button
-                            size="sm"
-                            className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white gap-1"
-                            onClick={() => handleApprovePoW(job)}
-                          >
-                            <Camera className="h-3.5 w-3.5" />
-                            <span>Validasi PoW</span>
-                          </Button>
-                        )}
-                        {job.status === "OPEN" && (
-                          <span className="text-[11px] text-muted-foreground">Menunggu Warga</span>
-                        )}
-                        {job.status === "COMPLETED" && (
-                          <span className="text-[11px] text-emerald-500 flex items-center justify-end gap-1">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            Upah Dilepas
-                          </span>
-                        )}
+                  {isLoading ? (
+                    Array.from({ length: 4 }).map((_, idx) => (
+                      <TableRow key={idx}>
+                        <TableCell colSpan={7}>
+                          <Skeleton className="h-8 w-full rounded-md" />
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : jobs.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={7} className="text-center py-6 text-muted-foreground text-xs">
+                        Belum ada tugas mikro aktif di pekon ini.
                       </TableCell>
                     </TableRow>
-                  ))}
+                  ) : (
+                    jobs.map((job) => (
+                      <TableRow key={job.id}>
+                        <TableCell className="font-mono text-xs font-semibold">{job.id}</TableCell>
+                        <TableCell className="text-xs">
+                          <div className="font-semibold text-foreground">{job.title}</div>
+                          <div className="text-[10px] text-muted-foreground">{job.category}</div>
+                        </TableCell>
+                        <TableCell className="text-xs font-semibold text-foreground font-mono">
+                          {formatRupiah(job.rewardCash)}
+                        </TableCell>
+                        <TableCell className="text-xs font-bold text-amber-500 font-mono">
+                          +{job.rewardPoints} Pts
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          {job.isDisabilityFriendly ? (
+                            <Badge variant="outline" className="text-[10px] text-emerald-600 dark:text-emerald-400 border-emerald-500/40 bg-emerald-500/10 gap-1">
+                              <Accessibility className="h-3 w-3" />
+                              Ramah Disabilitas
+                            </Badge>
+                          ) : (
+                            <Badge variant="outline" className="text-[10px] text-muted-foreground border-border/80">
+                              Fisik Umum
+                            </Badge>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          {job.status === "OPEN" && (
+                            <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
+                              Terbuka untuk Diklaim
+                            </Badge>
+                          )}
+                          {job.status === "LOCKED_BY_PRIORITY" && (
+                            <div className="space-y-0.5">
+                              <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px] gap-1">
+                                <Lock className="h-2.5 w-2.5" />
+                                Sedang Dikerjakan
+                              </Badge>
+                              <div className="text-[10px] text-muted-foreground">{job.claimedBy}</div>
+                            </div>
+                          )}
+                          {job.status === "COMPLETED" && (
+                            <div className="space-y-0.5">
+                              <Badge className="bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30 text-[10px]">
+                                Tuntas Selesai
+                              </Badge>
+                              <div className="text-[10px] text-muted-foreground">{job.claimedBy}</div>
+                            </div>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-xs text-right">
+                          {job.status === "LOCKED_BY_PRIORITY" && (
+                            <Button
+                              size="sm"
+                              className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white gap-1"
+                              onClick={() => handleApprovePoW(job)}
+                            >
+                              <Camera className="h-3.5 w-3.5" />
+                              <span>Validasi PoW</span>
+                            </Button>
+                          )}
+                          {job.status === "OPEN" && (
+                            <span className="text-[11px] text-muted-foreground">Menunggu Warga</span>
+                          )}
+                          {job.status === "COMPLETED" && (
+                            <span className="text-[11px] text-emerald-500 flex items-center justify-end gap-1">
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              Upah Dilepas
+                            </span>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
                 </TableBody>
               </Table>
             </div>

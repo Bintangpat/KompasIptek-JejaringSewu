@@ -24,6 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogContent,
@@ -850,7 +851,15 @@ export default function SuperAdminUsersPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredUsers.length === 0 ? (
+                  {isLoading ? (
+                    Array.from({ length: 6 }).map((_, idx) => (
+                      <TableRow key={idx}>
+                        <TableCell colSpan={8}>
+                          <Skeleton className="h-10 w-full rounded-md" />
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : filteredUsers.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={8} className="text-center py-10 text-muted-foreground text-xs">
                         Tidak ada pengguna yang cocok dengan kriteria pencarian atau filter.

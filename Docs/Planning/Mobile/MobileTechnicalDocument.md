@@ -2,7 +2,7 @@
 # JEJARING-SEWU (SINERGI-PEKON) — Aplikasi Mobile Warga
 
 > **Proyek:** JEJARING-SEWU (SINERGI-PEKON) — Circular Economy Engine Berbasis Pekon  
-> **Subproject:** `Mobile2/` — React Native Expo (SDK 54+)  
+> **Subproject:** `Mobile/` — React Native Expo (SDK 58)  
 > **Platform Target:** Android (Utama), iOS (Tersier)  
 > **Versi Dokumen:** 1.0.0  
 > **Tanggal Pembuatan:** 4 November 2026  
@@ -12,7 +12,7 @@
 
 ## 1. Executive Summary
 
-**JEJARING-SEWU** adalah platform ekonomi sirkular berbasis Pekon (Desa) yang menghubungkan warga, BUMDes, dan pemerintah daerah Kabupaten Pringsewu. Aplikasi mobile (`Mobile2/`) merupakan **client utama** yang melayani warga Pekon — petani, pengepul, pekerja harian, lansia, penyandang disabilitas, ibu rumah tangga (PEKKA), dan pelaku UMKM lokal.
+**JEJARING-SEWU** adalah platform ekonomi sirkular berbasis Pekon (Desa) yang menghubungkan warga, BUMDes, dan pemerintah daerah Kabupaten Pringsewu. Aplikasi mobile (`Mobile/`) merupakan **client utama** yang melayani warga Pekon — petani, pengepul, pekerja harian, lansia, penyandang disabilitas, ibu rumah tangga (PEKKA), dan pelaku UMKM lokal.
 
 Aplikasi dibangun di atas **React Native + Expo SDK** dengan arsitektur feature-first (FDD), menggunakan **PanelUI** sebagai design system berbasis Tailwind/Uniwind untuk tampilan, **Zustand** untuk state management, **Expo Router** untuk navigasi file-based, dan **Expo SecureStore** untuk penyimpanan token yang aman di hardware-backed keystore perangkat Android.
 
@@ -50,7 +50,7 @@ Aplikasi dibangun di atas **React Native + Expo SDK** dengan arsitektur feature-
 ### 2.2 Struktur Direktori
 
 ```
-Mobile2/
+Mobile/
 ├── app/
 │   ├── _layout.tsx              # Root Stack: font load, session restore, provider setup
 │   ├── index.tsx                # Splash screen (Lottie) + routing logic berdasarkan auth & onboarding
@@ -233,21 +233,21 @@ Seluruh 4 tab dapat diakses tanpa login. Namun, aksi yang membutuhkan identitas 
 ### 5.1 Alur Onboarding & Navigasi
 
 Alur navigasi pengguna pertama kali telah diimplementasikan secara lengkap:
-- [`app/index.tsx`](file:///D:/Projects/KompasIptek/Mobile2/app/index.tsx) — Splash screen dengan animasi Lottie, memeriksa status onboarding dan sesi sebelum routing.
-- [`app/information.tsx`](file:///D:/Projects/KompasIptek/Mobile2/app/information.tsx) — 4 slide onboarding berbasis desain Figma (`node-id=15:341`), dengan navigasi kapsuler, tombol "Sebelumnya"/"Selanjutnya", dan CTA slide terakhir "Daftar" + "Lewati".
+- [`app/index.tsx`](file:///D:/Projects/KompasIptek/Mobile/app/index.tsx) — Splash screen dengan animasi Lottie, memeriksa status onboarding dan sesi sebelum routing.
+- [`app/information.tsx`](file:///D:/Projects/KompasIptek/Mobile/app/information.tsx) — 4 slide onboarding berbasis desain Figma (`node-id=15:341`), dengan navigasi kapsuler, tombol "Sebelumnya"/"Selanjutnya", dan CTA slide terakhir "Daftar" + "Lewati".
 
 ### 5.2 Sistem Autentikasi
 
 - **Login** (`app/(auth)/login.tsx`) — Form identifier (No HP/email) + password, navigasi ke OTP.
 - **OTP** (`app/(auth)/otp.tsx`) — Input 6-digit, verifikasi via backend FCM.
 - **Registrasi** (`app/(auth)/register.tsx`) — Berbasis NIK KTP, pemilihan pekon dari daftar.
-- **Auth Store** ([`features/auth/store.ts`](file:///D:/Projects/KompasIptek/Mobile2/features/auth/store.ts)) — Zustand store: `setSession`, `restoreSession`, `updateUser`, `logout`.
-- **Auth API** ([`features/auth/api.ts`](file:///D:/Projects/KompasIptek/Mobile2/features/auth/api.ts)) — Mapping ke seluruh 9 endpoint `/api/v1/auth/*` dengan fallback pekon lokal.
+- **Auth Store** ([`features/auth/store.ts`](file:///D:/Projects/KompasIptek/Mobile/features/auth/store.ts)) — Zustand store: `setSession`, `restoreSession`, `updateUser`, `logout`.
+- **Auth API** ([`features/auth/api.ts`](file:///D:/Projects/KompasIptek/Mobile/features/auth/api.ts)) — Mapping ke seluruh 9 endpoint `/api/v1/auth/*` dengan fallback pekon lokal.
 - **Guest Mode** — `useAuthProtection` hook + `AuthWallSheet` BottomSheet untuk proteksi aksi warga.
 
 ### 5.3 Komuter / Nebeng-Jastip (Tab 1)
 
-Tab komuter ([`app/(tabs)/commuter.tsx`](file:///D:/Projects/KompasIptek/Mobile2/app/(tabs)/commuter.tsx)) adalah tab paling lengkap secara fungsional:
+Tab komuter ([`app/(tabs)/commuter.tsx`](file:///D:/Projects/KompasIptek/Mobile/app/(tabs)/commuter.tsx)) adalah tab paling lengkap secara fungsional:
 - **Mode Warga:** Melihat daftar rute aktif dalam radius (10/25/50 km), menitip barang ke rute yang ada.
 - **Mode Kurir:** Membuka rute baru, GPS ping setiap 15 detik, menerima titipan warga, menyelesaikan rute.
 - Komponen: `CommuterModeSwitcher`, `CommuterRouteCard`, `DriverRouteCard`, `CreateRouteModal`, `CreateOrderModal`.
@@ -255,14 +255,14 @@ Tab komuter ([`app/(tabs)/commuter.tsx`](file:///D:/Projects/KompasIptek/Mobile2
 
 ### 5.4 Bursa Panen & Mini-Job (Tab 2)
 
-Tab marketplace ([`app/(tabs)/marketplace.tsx`](file:///D:/Projects/KompasIptek/Mobile2/app/(tabs)/marketplace.tsx)):
+Tab marketplace ([`app/(tabs)/marketplace.tsx`](file:///D:/Projects/KompasIptek/Mobile/app/(tabs)/marketplace.tsx)):
 - **Mini-Job:** Filter tripartit (ALL/DISABILITY/OPEN), posting lowongan, klaim dengan Zero-Discrimination Auto-Accept Lock.
 - **Panen:** Catalog komoditas, lelang panen baru, penawaran harga pengepul, persetujuan deal lock.
 - Prinsip inklusi dijelaskan ke pengguna dengan banner informatif.
 
 ### 5.5 Selfie Proof-of-Work (Tab 3)
 
-Tab kamera ([`app/(tabs)/verify-camera.tsx`](file:///D:/Projects/KompasIptek/Mobile2/app/(tabs)/verify-camera.tsx)) — salah satu fitur paling teknis:
+Tab kamera ([`app/(tabs)/verify-camera.tsx`](file:///D:/Projects/KompasIptek/Mobile/app/(tabs)/verify-camera.tsx)) — salah satu fitur paling teknis:
 - Direct capture dari `expo-camera` (tidak ada akses galeri).
 - SHA-256 hash gambar dihitung di klien via `expo-crypto` + FileReader.
 - Kompres + resize via `expo-image-manipulator` sebelum upload.
@@ -272,7 +272,7 @@ Tab kamera ([`app/(tabs)/verify-camera.tsx`](file:///D:/Projects/KompasIptek/Mob
 
 ### 5.6 Dompet, Skor Kredit, Profil, Gizi (Tab 4)
 
-Tab profil-wallet ([`app/(tabs)/profile-wallet.tsx`](file:///D:/Projects/KompasIptek/Mobile2/app/(tabs)/profile-wallet.tsx)):
+Tab profil-wallet ([`app/(tabs)/profile-wallet.tsx`](file:///D:/Projects/KompasIptek/Mobile/app/(tabs)/profile-wallet.tsx)):
 - `WalletBalanceCard` — saldo poin gizi + komisi.
 - `LedgerHistoryList` — riwayat 20 mutasi buku besar dengan filter.
 - `CreditScoreCard` — skor S_kredit, 5 komponen, grade, tombol klaim modal BUMDes.
@@ -283,8 +283,8 @@ Tab profil-wallet ([`app/(tabs)/profile-wallet.tsx`](file:///D:/Projects/KompasI
 ### 5.7 Infrastruktur
 
 - **Font System** — Geist Regular/Medium/SemiBold/Bold/ExtraBold/Black + GeistMono dimuat eksplisit via `useFonts`. Semua penggunaan bold menggunakan `fontFamily: 'Geist-Bold'` tanpa `fontWeight` untuk kompatibilitas Android.
-- **SecureStore** — Wrapper [`services/secure-storage.ts`](file:///D:/Projects/KompasIptek/Mobile2/services/secure-storage.ts) dengan 7 kunci storage terdefinisi (access token, refresh token, user data, device ID, commuter route, offline queue, onboarding status).
-- **SQLite Offline Queue** — [`services/sqlite.service.ts`](file:///D:/Projects/KompasIptek/Mobile2/services/sqlite.service.ts) untuk antrean mutasi saat blank-spot.
+- **SecureStore** — Wrapper [`services/secure-storage.ts`](file:///D:/Projects/KompasIptek/Mobile/services/secure-storage.ts) dengan 7 kunci storage terdefinisi (access token, refresh token, user data, device ID, commuter route, offline queue, onboarding status).
+- **SQLite Offline Queue** — [`services/sqlite.service.ts`](file:///D:/Projects/KompasIptek/Mobile/services/sqlite.service.ts) untuk antrean mutasi saat blank-spot.
 
 ---
 
@@ -552,7 +552,7 @@ Tab profil-wallet ([`app/(tabs)/profile-wallet.tsx`](file:///D:/Projects/KompasI
 - Selalu gunakan `fontFamily: 'Geist-Bold'` (eksplisit) — JANGAN `fontWeight: '700'` tanpa `fontFamily`.
 - Tersedia: `Geist-Regular`, `Geist-Medium`, `Geist-SemiBold`, `Geist-Bold`, `Geist-ExtraBold`, `Geist-Black`.
 - Mono: `GeistMono-Regular`, `GeistMono-Medium`, `GeistMono-SemiBold`, `GeistMono-Bold`.
-- Semua dimuat di [`app/_layout.tsx`](file:///D:/Projects/KompasIptek/Mobile2/app/_layout.tsx) via `useFonts`.
+- Semua dimuat di [`app/_layout.tsx`](file:///D:/Projects/KompasIptek/Mobile/app/_layout.tsx) via `useFonts`.
 
 ### 12.2 Aturan ScrollView (Wajib Dipatuhi)
 
@@ -576,4 +576,4 @@ Prioritas urutan aksi saat koneksi tidak stabil:
 
 ---
 
-*Dokumen ini merupakan dokumen hidup yang harus diperbarui setiap kali ada perubahan signifikan pada fitur Mobile2.*
+*Dokumen ini merupakan dokumen hidup yang harus diperbarui setiap kali ada perubahan signifikan pada fitur Mobile.*

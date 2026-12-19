@@ -1,33 +1,38 @@
 import React, { useState } from 'react';
 import {
   View,
-  Text,
   ScrollView,
-  StyleSheet,
-  TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
   Alert,
+  TouchableOpacity,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Input } from '../../src/components/ui/Input';
-import { Button } from '../../src/components/ui/Button';
-import { Card } from '../../src/components/ui/Card';
-import { loginSchema } from '../../src/features/auth/schemas';
-import { useLogin } from '../../src/features/auth/hooks';
-import { getErrorMessage } from '../../src/lib/error-mapping';
+import { ShieldCheck, UserCheck, Phone, Lock, Compass } from 'lucide-react-native';
+
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Text } from '@/components/ui/text';
+import { authApi } from '@/features/auth/api';
+import { useAuthStore } from '@/features/auth/store';
+import { loginSchema } from '@/features/auth/schemas';
 
 export default function LoginScreen() {
   const router = useRouter();
-  const loginMutation = useLogin();
+  const setSession = useAuthStore((s) => s.setSession);
 
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<{ identifier?: string; password?: string }>({});
 
-  const handleLogin = async () => {
+  const handleLogin = async (idVal = identifier, pwdVal = password) => {
     setErrors({});
-    const validation = loginSchema.safeParse({ identifier, password });
+    const validation = loginSchema.safeParse({
+      identifier: idVal.trim(),
+      password: pwdVal,
+    });
 
     if (!validation.success) {
       const fieldErrors: { identifier?: string; password?: string } = {};
@@ -39,152 +44,136 @@ export default function LoginScreen() {
       return;
     }
 
+    setSubmitting(true);
     try {
-      await loginMutation.mutateAsync({
-        identifier: identifier.trim(),
-        password,
+      const response = await authApi.login({
+        identifier: idVal.trim(),
+        password: pwdVal,
       });
-      // AuthLayout will automatically redirect to /(app)/commuter once isAuthenticated is true
-    } catch (error: any) {
-      const errorCode = error.response?.data?.errorCode;
-      const message = error.response?.data?.message;
-      Alert.alert(
-        'Gagal Masuk',
-        getErrorMessage(errorCode, message || 'Periksa kembali nomor HP/email dan kata sandi Anda.')
-      );
+
+      if (response && response.accessToken) {
+        const { accessToken, user, refreshToken } = response;
+        await setSession(accessToken, user, refreshToken);
+        Alert.alert('Berhasil Masuk', `Selamat datang kembali, ${user.fullName}!`, [
+          { text: 'Lanjut ke Aplikasi', onPress: () => router.replace('/(tabs)/commuter') },
+        ]);
+      }
+    } catch (err: any) {
+      const msg = err.response?.data?.message || err.message || 'Periksa kembali nomor WhatsApp atau kata sandi Anda.';
+      Alert.alert('Gagal Masuk', msg);
+    } finally {
+      setSubmitting(false);
     }
+  };
+
+  const handleDemoLogin = async () => {
+    setIdentifier('081234567894');
+    setPassword('WargaSlamet123!');
+    await handleLogin('081234567894', 'WargaSlamet123!');
   };
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      className="flex-1 bg-background"
     >
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
         keyboardShouldPersistTaps="handled"
+        className="p-5"
       >
-        <View style={styles.header}>
-          <Text style={styles.appTitle}>JEJARING-SEWU</Text>
-          <Text style={styles.appSubtitle}>
-            Sinergi Pekon & Ekonomi Sirkular Kabupaten Pringsewu
+        {/* Header Branding */}
+        <View className="items-center mb-6">
+          <View className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/30 items-center justify-center mb-3">
+            <ShieldCheck size={36} color="#00F2A9" />
+          </View>
+          <Text className="text-foreground font-black text-2xl tracking-wide">
+            JEJARING-SEWU
+          </Text>
+          <Text className="text-muted-foreground text-xs text-center mt-1 px-4 leading-relaxed">
+            Platform Logistik & Ekonomi Kerakyatan Pekon Kabupaten Pringsewu
           </Text>
         </View>
 
-        <Card style={styles.card}>
-          <Text style={styles.cardTitle}>Masuk ke Akun Anda</Text>
+        {/* Card Form */}
+        <Card>
+          <Card.Header>
+            <Card.Title>Masuk ke Akun Anda</Card.Title>
+            <Card.Description>
+              Akses rute komuter pekon, bursa hasil bumi, dan skor kredit BUMDes.
+            </Card.Description>
+          </Card.Header>
 
-          <Input
-            label="Nomor WhatsApp atau Email"
-            placeholder="08123456789 atau nama@email.com"
-            value={identifier}
-            onChangeText={setIdentifier}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            error={errors.identifier}
-          />
+          <Card.Content className="gap-3">
+            <Input
+              label="Nomor WhatsApp atau Email"
+              placeholder="08123456789 atau nama@email.com"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              value={identifier}
+              onChangeText={setIdentifier}
+              errorMessage={errors.identifier}
+            />
 
-          <Input
-            label="Kata Sandi"
-            placeholder="Masukkan kata sandi..."
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            error={errors.password}
-          />
+            <Input
+              label="Kata Sandi"
+              placeholder="Masukkan kata sandi..."
+              secureTextEntry
+              value={password}
+              onChangeText={setPassword}
+              errorMessage={errors.password}
+            />
+          </Card.Content>
 
-          <TouchableOpacity
-            style={styles.forgotButton}
-            onPress={() => router.push('/(auth)/forgot-password')}
-            accessibilityLabel="Lupa kata sandi? Ketuk untuk mengatur ulang"
-          >
-            <Text style={styles.forgotText}>Lupa kata sandi?</Text>
-          </TouchableOpacity>
+          <Card.Footer className="gap-2.5">
+            <Button
+              variant="primary"
+              size="lg"
+              loading={submitting}
+              onPress={() => handleLogin()}
+              className="w-full"
+            >
+              Masuk Sekarang
+            </Button>
 
-          <Button
-            title="Masuk Sekarang"
-            onPress={handleLogin}
-            loading={loginMutation.isPending}
-            style={styles.submitButton}
-          />
+            {/* Quick Demo Login */}
+            <Button
+              variant="outline"
+              size="md"
+              onPress={handleDemoLogin}
+              className="w-full flex-row items-center justify-center"
+            >
+              <UserCheck size={15} color="#00F2A9" />
+              <Text className="text-primary font-bold text-xs ml-1.5">
+                Masuk Cepat Demo: Pak Slamet (Petani)
+              </Text>
+            </Button>
+
+            {/* Guest Browsing */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onPress={() => router.replace('/(tabs)/commuter')}
+              className="w-full flex-row items-center justify-center mt-1"
+            >
+              <Compass size={14} color="#84958A" />
+              <Text className="text-muted-foreground text-xs ml-1.5">
+                Jelajahi Dulu Tanpa Masuk (Mode Tamu)
+              </Text>
+            </Button>
+          </Card.Footer>
         </Card>
 
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>Belum memiliki akun warga?</Text>
-          <TouchableOpacity
-            onPress={() => router.push('/(auth)/register')}
-            accessibilityLabel="Daftar Akun Baru"
-          >
-            <Text style={styles.registerLink}>Daftar Sekarang</Text>
+        {/* Footer Link */}
+        <View className="items-center mt-6">
+          <TouchableOpacity onPress={() => router.push('/(auth)/register' as any)}>
+            <Text className="text-muted-foreground text-xs">
+              Belum punya akun warga?{' '}
+              <Text className="text-primary font-bold">Daftar Akun Baru</Text>
+            </Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f9fafb',
-  },
-  scrollContent: {
-    padding: 24,
-    justifyContent: 'center',
-    minHeight: '100%',
-  },
-  header: {
-    alignItems: 'center',
-    marginBottom: 28,
-  },
-  appTitle: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: '#059669',
-    letterSpacing: 0.5,
-  },
-  appSubtitle: {
-    fontSize: 13,
-    color: '#4b5563',
-    textAlign: 'center',
-    marginTop: 6,
-    lineHeight: 18,
-  },
-  card: {
-    padding: 20,
-  },
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#111827',
-    marginBottom: 16,
-  },
-  forgotButton: {
-    alignSelf: 'flex-end',
-    marginBottom: 16,
-  },
-  forgotText: {
-    fontSize: 13,
-    color: '#059669',
-    fontWeight: '600',
-  },
-  submitButton: {
-    marginTop: 4,
-  },
-  footer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 24,
-    gap: 6,
-  },
-  footerText: {
-    fontSize: 14,
-    color: '#6b7280',
-  },
-  registerLink: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#059669',
-  },
-});

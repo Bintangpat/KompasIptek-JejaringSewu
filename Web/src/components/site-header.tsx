@@ -2,6 +2,7 @@
 
 import React from "react";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
@@ -29,7 +30,7 @@ import {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { activePekon, switchPekon, activeRole, switchRole } = useAuth();
+  const { activePekon, switchPekon, activeRole } = useAuth();
 
   const getPageTitle = (path?: string) => {
     if (!path || path === "/") return "Beranda Inovasi";
@@ -71,6 +72,13 @@ export function SiteHeader() {
       <div className="flex items-center gap-2">
         <SidebarTrigger className="-ml-1 text-muted-foreground hover:text-foreground" />
         <Separator orientation="vertical" className="mx-1 h-4 bg-border/60" />
+        <Image
+          src="/Main-Logo.svg"
+          alt="Logo Jejaring-Sewu"
+          width={20}
+          height={20}
+          className="h-5 w-5 object-contain shrink-0"
+        />
         <h1 className="text-sm font-semibold tracking-tight text-foreground flex items-center gap-2">
           {getPageTitle(pathname)}
         </h1>
@@ -114,54 +122,14 @@ export function SiteHeader() {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        {/* Role Switcher Badge Dropdown */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="outline"
-              size="sm"
-              className={`h-8 gap-1.5 text-xs font-medium border ${currentRoleInfo.color}`}
-            >
-              <RoleIcon className="h-3.5 w-3.5 shrink-0" />
-              <span className="hidden md:inline-block">{currentRoleInfo.label}</span>
-              <ChevronDown className="h-3 w-3 opacity-70 ml-0.5" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-52 p-1">
-            <DropdownMenuLabel className="text-xs text-muted-foreground">Beralih Peran (Zero-Auth):</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              className="cursor-pointer text-xs flex items-center justify-between"
-              onClick={() => switchRole("ADMIN_BUMDES")}
-            >
-              <div className="flex items-center gap-2">
-                <Building2 className="h-3.5 w-3.5 text-emerald-500" />
-                <span>BUMDes Pekon</span>
-              </div>
-              {activeRole === "ADMIN_BUMDES" && <Badge variant="outline" className="text-[9px] h-4 text-emerald-500 border-emerald-500">Aktif</Badge>}
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              className="cursor-pointer text-xs flex items-center justify-between"
-              onClick={() => switchRole("ADMIN_BAPPERIDA")}
-            >
-              <div className="flex items-center gap-2">
-                <Compass className="h-3.5 w-3.5 text-cyan-500" />
-                <span>BAPPERIDA Regional</span>
-              </div>
-              {activeRole === "ADMIN_BAPPERIDA" && <Badge variant="outline" className="text-[9px] h-4 text-cyan-500 border-cyan-500">Aktif</Badge>}
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              className="cursor-pointer text-xs flex items-center justify-between"
-              onClick={() => switchRole("WARGA")}
-            >
-              <div className="flex items-center gap-2">
-                <Users className="h-3.5 w-3.5 text-amber-500" />
-                <span>Warga Desa (PWA)</span>
-              </div>
-              {activeRole === "WARGA" && <Badge variant="outline" className="text-[9px] h-4 text-amber-500 border-amber-500">Aktif</Badge>}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {/* Active Role Badge (Informational) */}
+        <Badge
+          variant="outline"
+          className={`h-8 gap-1.5 px-2.5 text-xs font-medium border ${currentRoleInfo.color}`}
+        >
+          <RoleIcon className="h-3.5 w-3.5 shrink-0" />
+          <span className="hidden md:inline-block">{currentRoleInfo.label}</span>
+        </Badge>
 
         <ThemeToggle className="h-8 w-8 text-muted-foreground hover:text-foreground" />
       </div>

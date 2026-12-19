@@ -1,11 +1,14 @@
 "use client";
 
+import { useMemo } from "react";
 import { useApiQuery } from "@/hooks/use-api-query";
 import { useApiMutation } from "@/hooks/use-api-mutation";
 import { usersWalletApi } from "./api";
 import { UpdateProfilePayload, VerifyNikPayload, WalletWithLedger } from "./types";
 import { UserProfile } from "@/types";
 import { useAuth } from "@/context/auth-context";
+
+const EMPTY_PROFILES: UserProfile[] = [];
 
 export function useMyProfile() {
   const { user } = useAuth();
@@ -16,14 +19,14 @@ export function useMyProfile() {
 
 export function useMyWallet() {
   const { user } = useAuth();
-  const fallbackWallet: WalletWithLedger = {
+  const fallbackWallet: WalletWithLedger = useMemo(() => ({
     id: "wallet-mock-01",
     walletId: "wallet-mock-01",
     userId: user.id,
     pointsBalance: user.wallet?.pointsBalance || "185",
     cashBalance: user.wallet?.cashBalance || "450000",
     recentLedgerEntries: [],
-  };
+  }), [user.id, user.wallet?.pointsBalance, user.wallet?.cashBalance]);
 
   return useApiQuery<WalletWithLedger>("/wallets/me", {
     fallbackData: fallbackWallet,
@@ -35,7 +38,7 @@ export function usePekonCitizens(pekonId: string, isNikVerified?: boolean) {
     pekonId ? `/users/pekon/${pekonId}` : null,
     {
       params: isNikVerified !== undefined ? { isNikVerified: String(isNikVerified) } : undefined,
-      fallbackData: [],
+      fallbackData: EMPTY_PROFILES,
     }
   );
 }
@@ -43,7 +46,7 @@ export function usePekonCitizens(pekonId: string, isNikVerified?: boolean) {
 export function useUnverifiedCitizens(pekonId?: string) {
   return useApiQuery<UserProfile[]>("/users/unverified", {
     params: pekonId ? { pekonId } : undefined,
-    fallbackData: [],
+    fallbackData: EMPTY_PROFILES,
   });
 }
 

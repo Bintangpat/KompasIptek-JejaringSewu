@@ -30,6 +30,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   FileSearch,
   ShieldCheck,
@@ -124,7 +125,7 @@ const INITIAL_LOGS: AuditLogItem[] = [
 ];
 
 export default function AuditTrailPage() {
-  const { data: realAuditLogs } = useAuditTrail(50);
+  const { data: realAuditLogs, isLoading } = useAuditTrail(50);
   const [logs, setLogs] = useState<AuditLogItem[]>(INITIAL_LOGS);
   const [filterType, setFilterType] = useState<string>("ALL");
   const [search, setSearch] = useState("");
@@ -231,39 +232,55 @@ export default function AuditTrailPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredLogs.map((log) => (
-                    <TableRow key={log.id}>
-                      <TableCell className="font-mono text-xs font-bold text-foreground">{log.id}</TableCell>
-                      <TableCell className="text-xs">
-                        <Badge variant="outline" className="text-[10px] font-mono">
-                          {log.eventType}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-xs font-medium text-foreground">{log.actor}</TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{log.pekon}</TableCell>
-                      <TableCell className="text-xs">
-                        <span className="inline-flex items-center gap-1 text-[11px] text-emerald-500 font-mono">
-                          <CheckCircle2 className="h-3.5 w-3.5" />
-                          HMAC-Valid
-                        </span>
-                      </TableCell>
-                      <TableCell className="text-xs font-mono text-muted-foreground">{log.timestamp}</TableCell>
-                      <TableCell className="text-xs text-right">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 text-xs gap-1 hover:bg-primary/10 hover:text-primary"
-                          onClick={() => {
-                            setSelectedLog(log);
-                            setModalOpen(true);
-                          }}
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          <span>Detail</span>
-                        </Button>
+                  {isLoading ? (
+                    Array.from({ length: 5 }).map((_, idx) => (
+                      <TableRow key={idx}>
+                        <TableCell colSpan={7}>
+                          <Skeleton className="h-8 w-full rounded-md" />
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : filteredLogs.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={7} className="text-center py-6 text-muted-foreground text-xs">
+                        Tidak ada log audit yang sesuai dengan filter.
                       </TableCell>
                     </TableRow>
-                  ))}
+                  ) : (
+                    filteredLogs.map((log) => (
+                      <TableRow key={log.id}>
+                        <TableCell className="font-mono text-xs font-bold text-foreground">{log.id}</TableCell>
+                        <TableCell className="text-xs">
+                          <Badge variant="outline" className="text-[10px] font-mono">
+                            {log.eventType}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-xs font-medium text-foreground">{log.actor}</TableCell>
+                        <TableCell className="text-xs text-muted-foreground">{log.pekon}</TableCell>
+                        <TableCell className="text-xs">
+                          <span className="inline-flex items-center gap-1 text-[11px] text-emerald-500 font-mono">
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                            HMAC-Valid
+                          </span>
+                        </TableCell>
+                        <TableCell className="text-xs font-mono text-muted-foreground">{log.timestamp}</TableCell>
+                        <TableCell className="text-xs text-right">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 text-xs gap-1 hover:bg-primary/10 hover:text-primary"
+                            onClick={() => {
+                              setSelectedLog(log);
+                              setModalOpen(true);
+                            }}
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            <span>Detail</span>
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
                 </TableBody>
               </Table>
             </div>

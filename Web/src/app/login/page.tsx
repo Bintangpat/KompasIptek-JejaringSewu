@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/auth-context";
 import { useAuthActions } from "@/features/auth/hooks";
@@ -35,7 +36,6 @@ import {
 import { ThemeToggle } from "@/components/theme-toggle";
 import { toast } from "sonner";
 import {
-  Sparkles,
   Phone,
   Mail,
   Lock,
@@ -161,9 +161,16 @@ export default function LoginPage() {
 
       {/* Top Bar with Brand & Theme Toggle */}
       <div className="absolute top-6 left-6 right-6 flex items-center justify-between max-w-5xl mx-auto">
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm shadow-primary/30">
-            <Sparkles className="h-4 w-4" />
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/20 p-1 shadow-sm">
+            <Image
+              src="/Main-Logo.svg"
+              alt="Logo Jejaring-Sewu"
+              width={28}
+              height={28}
+              className="h-7 w-7 object-contain"
+              priority
+            />
           </div>
           <span className="font-bold tracking-tight text-foreground text-sm sm:text-base">
             JEJARING-SEWU
@@ -175,8 +182,15 @@ export default function LoginPage() {
       <div className="w-full max-w-md z-10 space-y-6">
         <Card className="border-border/60 bg-card/80 backdrop-blur-md shadow-xl">
           <CardHeader className="text-center pb-4">
-            <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
-              <ShieldCheck className="h-5 w-5" />
+            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/20 p-2 shadow-sm">
+              <Image
+                src="/Main-Logo.svg"
+                alt="Logo Jejaring-Sewu"
+                width={44}
+                height={44}
+                className="h-11 w-11 object-contain"
+                priority
+              />
             </div>
             <CardTitle className="text-xl font-bold tracking-tight">
               Portal Otoritas & Demo

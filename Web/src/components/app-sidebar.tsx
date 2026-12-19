@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/auth-context";
 import { NavUser } from "@/components/nav-user";
@@ -36,7 +37,6 @@ import {
   Coins,
   UserCheck,
   Sparkles,
-  Layers,
   Users,
 } from "lucide-react";
 
@@ -92,8 +92,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild className="hover:bg-primary/10">
               <Link href="/" className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm shadow-primary/30">
-                  <Layers className="h-5 w-5" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/25 p-1 shadow-sm shrink-0">
+                  <Image
+                    src="/Main-Logo.svg"
+                    alt="Logo Jejaring-Sewu"
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 object-contain"
+                    priority
+                  />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-semibold tracking-tight text-foreground flex items-center gap-1.5">
@@ -113,174 +120,183 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
       <SidebarContent className="px-2 py-3 space-y-4 bg-sidebar">
         {/* Kelompok Super Admin */}
-        <SidebarGroup>
-          <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 px-2 flex items-center justify-between">
-            <span>Super Admin</span>
-            {activeRole === "SUPER_ADMIN" && (
-              <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 border-rose-500/50 text-rose-600 dark:text-rose-400">
-                Aktif
-              </Badge>
-            )}
-          </SidebarGroupLabel>
-          <SidebarMenu className="mt-1 space-y-1">
-            {superAdminLinks.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(item.url);
-              return (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={active}
-                    tooltip={item.title}
-                    className={cn(
-                      "transition-all duration-150 rounded-md font-medium text-xs",
-                      active
-                        ? "bg-primary text-primary-foreground font-semibold shadow-xs shadow-primary/30 hover:bg-primary hover:text-primary-foreground [&_svg]:text-primary-foreground"
-                        : "bg-sidebar text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground [&_svg]:text-sidebar-foreground/70"
-                    )}
-                  >
-                    <Link href={item.url} className="flex items-center gap-2.5 w-full">
-                      <Icon className="h-4 w-4 shrink-0" />
-                      <span className="truncate flex-1">{item.title}</span>
-                      {active && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground shrink-0 shadow-xs" />
-                      )}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              );
-            })}
-          </SidebarMenu>
-        </SidebarGroup>
-
-        <SidebarSeparator className="my-1 opacity-50" />
+        {(activeRole === "SUPER_ADMIN") && (
+          <>
+            <SidebarGroup>
+              <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 px-2 flex items-center justify-between">
+                <span>Super Admin</span>
+                <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 border-rose-500/50 text-rose-600 dark:text-rose-400">
+                  Aktif
+                </Badge>
+              </SidebarGroupLabel>
+              <SidebarMenu className="mt-1 space-y-1">
+                {superAdminLinks.map((item) => {
+                  const Icon = item.icon;
+                  const active = isActive(item.url);
+                  return (
+                    <SidebarMenuItem key={item.url}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={active}
+                        tooltip={item.title}
+                        className={cn(
+                          "transition-all duration-150 rounded-md font-medium text-xs",
+                          active
+                            ? "bg-primary text-primary-foreground font-semibold shadow-xs shadow-primary/30 hover:bg-primary hover:text-primary-foreground [&_svg]:text-primary-foreground"
+                            : "bg-sidebar text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground [&_svg]:text-sidebar-foreground/70"
+                        )}
+                      >
+                        <Link href={item.url} className="flex items-center gap-2.5 w-full">
+                          <Icon className="h-4 w-4 shrink-0" />
+                          <span className="truncate flex-1">{item.title}</span>
+                          {active && (
+                            <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground shrink-0 shadow-xs" />
+                          )}
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroup>
+            <SidebarSeparator className="my-1 opacity-50" />
+          </>
+        )}
 
         {/* Kelompok BUMDes */}
-        <SidebarGroup>
-          <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 px-2 flex items-center justify-between">
-            <span>BUMDes Pekon</span>
-            {activeRole === "ADMIN_BUMDES" && (
-              <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 border-emerald-500/50 text-emerald-600 dark:text-emerald-400">
-                Aktif
-              </Badge>
-            )}
-          </SidebarGroupLabel>
-          <SidebarMenu className="mt-1 space-y-1">
-            {bumdesLinks.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(item.url);
-              return (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={active}
-                    tooltip={item.title}
-                    className={cn(
-                      "transition-all duration-150 rounded-md font-medium text-xs",
-                      active
-                        ? "bg-primary text-primary-foreground font-semibold shadow-xs shadow-primary/30 hover:bg-primary hover:text-primary-foreground [&_svg]:text-primary-foreground"
-                        : "bg-sidebar text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground [&_svg]:text-sidebar-foreground/70"
-                    )}
-                  >
-                    <Link href={item.url} className="flex items-center gap-2.5 w-full">
-                      <Icon className="h-4 w-4 shrink-0" />
-                      <span className="truncate flex-1">{item.title}</span>
-                      {active && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground shrink-0 shadow-xs" />
-                      )}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              );
-            })}
-          </SidebarMenu>
-        </SidebarGroup>
-
-        <SidebarSeparator className="my-1 opacity-50" />
+        {(activeRole === "SUPER_ADMIN" || activeRole === "ADMIN_BUMDES") && (
+          <>
+            <SidebarGroup>
+              <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 px-2 flex items-center justify-between">
+                <span>BUMDes Pekon</span>
+                {activeRole === "ADMIN_BUMDES" && (
+                  <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 border-emerald-500/50 text-emerald-600 dark:text-emerald-400">
+                    Aktif
+                  </Badge>
+                )}
+              </SidebarGroupLabel>
+              <SidebarMenu className="mt-1 space-y-1">
+                {bumdesLinks.map((item) => {
+                  const Icon = item.icon;
+                  const active = isActive(item.url);
+                  return (
+                    <SidebarMenuItem key={item.url}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={active}
+                        tooltip={item.title}
+                        className={cn(
+                          "transition-all duration-150 rounded-md font-medium text-xs",
+                          active
+                            ? "bg-primary text-primary-foreground font-semibold shadow-xs shadow-primary/30 hover:bg-primary hover:text-primary-foreground [&_svg]:text-primary-foreground"
+                            : "bg-sidebar text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground [&_svg]:text-sidebar-foreground/70"
+                        )}
+                      >
+                        <Link href={item.url} className="flex items-center gap-2.5 w-full">
+                          <Icon className="h-4 w-4 shrink-0" />
+                          <span className="truncate flex-1">{item.title}</span>
+                          {active && (
+                            <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground shrink-0 shadow-xs" />
+                          )}
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroup>
+            {activeRole === "SUPER_ADMIN" && <SidebarSeparator className="my-1 opacity-50" />}
+          </>
+        )}
 
         {/* Kelompok BAPPERIDA */}
-        <SidebarGroup>
-          <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 px-2 flex items-center justify-between">
-            <span>BAPPERIDA Regional</span>
-            {activeRole === "ADMIN_BAPPERIDA" && (
-              <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 border-cyan-500/50 text-cyan-600 dark:text-cyan-400">
-                Aktif
-              </Badge>
-            )}
-          </SidebarGroupLabel>
-          <SidebarMenu className="mt-1 space-y-1">
-            {bapperidaLinks.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(item.url);
-              return (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={active}
-                    tooltip={item.title}
-                    className={cn(
-                      "transition-all duration-150 rounded-md font-medium text-xs",
-                      active
-                        ? "bg-primary text-primary-foreground font-semibold shadow-xs shadow-primary/30 hover:bg-primary hover:text-primary-foreground [&_svg]:text-primary-foreground"
-                        : "bg-sidebar text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground [&_svg]:text-sidebar-foreground/70"
-                    )}
-                  >
-                    <Link href={item.url} className="flex items-center gap-2.5 w-full">
-                      <Icon className="h-4 w-4 shrink-0" />
-                      <span className="truncate flex-1">{item.title}</span>
-                      {active && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground shrink-0 shadow-xs" />
-                      )}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              );
-            })}
-          </SidebarMenu>
-        </SidebarGroup>
-
-        <SidebarSeparator className="my-1 opacity-50" />
+        {(activeRole === "SUPER_ADMIN" || activeRole === "ADMIN_BAPPERIDA") && (
+          <>
+            <SidebarGroup>
+              <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 px-2 flex items-center justify-between">
+                <span>BAPPERIDA Regional</span>
+                {activeRole === "ADMIN_BAPPERIDA" && (
+                  <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 border-cyan-500/50 text-cyan-600 dark:text-cyan-400">
+                    Aktif
+                  </Badge>
+                )}
+              </SidebarGroupLabel>
+              <SidebarMenu className="mt-1 space-y-1">
+                {bapperidaLinks.map((item) => {
+                  const Icon = item.icon;
+                  const active = isActive(item.url);
+                  return (
+                    <SidebarMenuItem key={item.url}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={active}
+                        tooltip={item.title}
+                        className={cn(
+                          "transition-all duration-150 rounded-md font-medium text-xs",
+                          active
+                            ? "bg-primary text-primary-foreground font-semibold shadow-xs shadow-primary/30 hover:bg-primary hover:text-primary-foreground [&_svg]:text-primary-foreground"
+                            : "bg-sidebar text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground [&_svg]:text-sidebar-foreground/70"
+                        )}
+                      >
+                        <Link href={item.url} className="flex items-center gap-2.5 w-full">
+                          <Icon className="h-4 w-4 shrink-0" />
+                          <span className="truncate flex-1">{item.title}</span>
+                          {active && (
+                            <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground shrink-0 shadow-xs" />
+                          )}
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroup>
+            {activeRole === "SUPER_ADMIN" && <SidebarSeparator className="my-1 opacity-50" />}
+          </>
+        )}
 
         {/* Kelompok Warga / Citizen PWA */}
-        <SidebarGroup>
-          <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 px-2 flex items-center justify-between">
-            <span>Portal Warga (PWA)</span>
-            {activeRole === "WARGA" && (
-              <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 border-amber-500/50 text-amber-600 dark:text-amber-400">
-                Aktif
-              </Badge>
-            )}
-          </SidebarGroupLabel>
-          <SidebarMenu className="mt-1 space-y-1">
-            {citizenLinks.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(item.url);
-              return (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={active}
-                    tooltip={item.title}
-                    className={cn(
-                      "transition-all duration-150 rounded-md font-medium text-xs",
-                      active
-                        ? "bg-primary text-primary-foreground font-semibold shadow-xs shadow-primary/30 hover:bg-primary hover:text-primary-foreground [&_svg]:text-primary-foreground"
-                        : "bg-sidebar text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground [&_svg]:text-sidebar-foreground/70"
-                    )}
-                  >
-                    <Link href={item.url} className="flex items-center gap-2.5 w-full">
-                      <Icon className="h-4 w-4 shrink-0" />
-                      <span className="truncate flex-1">{item.title}</span>
-                      {active && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground shrink-0 shadow-xs" />
+        {(activeRole === "SUPER_ADMIN" || activeRole === "WARGA" || activeRole === "PENGEPUL" || activeRole === "UMKM" || activeRole === "PENGUMPUL_JUJUR") && (
+          <SidebarGroup>
+            <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 px-2 flex items-center justify-between">
+              <span>Portal Warga (PWA)</span>
+              {(activeRole === "WARGA" || activeRole === "PENGEPUL" || activeRole === "UMKM" || activeRole === "PENGUMPUL_JUJUR") && (
+                <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 border-amber-500/50 text-amber-600 dark:text-amber-400">
+                  Aktif
+                </Badge>
+              )}
+            </SidebarGroupLabel>
+            <SidebarMenu className="mt-1 space-y-1">
+              {citizenLinks.map((item) => {
+                const Icon = item.icon;
+                const active = isActive(item.url);
+                return (
+                  <SidebarMenuItem key={item.url}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={active}
+                      tooltip={item.title}
+                      className={cn(
+                        "transition-all duration-150 rounded-md font-medium text-xs",
+                        active
+                          ? "bg-primary text-primary-foreground font-semibold shadow-xs shadow-primary/30 hover:bg-primary hover:text-primary-foreground [&_svg]:text-primary-foreground"
+                          : "bg-sidebar text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground [&_svg]:text-sidebar-foreground/70"
                       )}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              );
-            })}
-          </SidebarMenu>
-        </SidebarGroup>
+                    >
+                      <Link href={item.url} className="flex items-center gap-2.5 w-full">
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span className="truncate flex-1">{item.title}</span>
+                        {active && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground shrink-0 shadow-xs" />
+                        )}
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroup>
+        )}
       </SidebarContent>
 
       <SidebarFooter className="border-t border-border/40 p-2 bg-sidebar">

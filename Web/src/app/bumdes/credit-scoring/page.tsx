@@ -24,6 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Sheet,
   SheetContent,
@@ -150,7 +151,7 @@ const MOCK_SCORING_ITEMS: CreditScoringItem[] = [
 
 export default function CreditScoringPage() {
   const { activePekon } = useAuth();
-  const { data: eligibleLoans, refetch: refetchEligible } = useEligibleLoans(activePekon.id);
+  const { data: eligibleLoans, isLoading, refetch: refetchEligible } = useEligibleLoans(activePekon.id);
   const { approveLoan, isApproving } = useCreditScoringActions();
   const [data, setData] = useState<CreditScoringItem[]>(MOCK_SCORING_ITEMS);
   const [gradeFilter, setGradeFilter] = useState<string>("ALL");
@@ -289,66 +290,82 @@ export default function CreditScoringPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredData.map((item) => (
-                    <TableRow key={item.id}>
-                      <TableCell className="text-xs font-semibold text-foreground">
-                        {item.wargaName}
-                      </TableCell>
-                      <TableCell className="text-xs">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-xs">{item.skorFinal.toFixed(1)}</span>
-                          <Progress value={item.skorFinal} className="w-20 h-2" />
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-xs">
-                        {item.grade === "GRADE_A_LAYAK_MODAL" && (
-                          <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
-                            Grade A (Layak Modal)
-                          </Badge>
-                        )}
-                        {item.grade === "GRADE_B_PEMBINAAN" && (
-                          <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
-                            Grade B (Pembinaan)
-                          </Badge>
-                        )}
-                        {item.grade === "GRADE_C_AWAL" && (
-                          <Badge className="bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30 text-[10px]">
-                            Grade C (Awal)
-                          </Badge>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-xs font-semibold text-foreground">
-                        {item.plafonRekomendasi}
-                      </TableCell>
-                      <TableCell className="text-xs">
-                        {item.status === "APPROVED" ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-emerald-500 font-medium">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            Disetujui BUMDes
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-amber-500 font-medium">
-                            <AlertCircle className="h-3.5 w-3.5" />
-                            Menunggu Persetujuan
-                          </span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-xs text-right">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 text-xs gap-1 hover:bg-primary/10 hover:text-primary"
-                          onClick={() => {
-                            setSelectedItem(item);
-                            setSheetOpen(true);
-                          }}
-                        >
-                          <Sliders className="h-3.5 w-3.5" />
-                          <span>Inspeksi</span>
-                        </Button>
+                  {isLoading ? (
+                    Array.from({ length: 4 }).map((_, idx) => (
+                      <TableRow key={idx}>
+                        <TableCell colSpan={6}>
+                          <Skeleton className="h-8 w-full rounded-md" />
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : filteredData.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={6} className="text-center py-6 text-muted-foreground text-xs">
+                        Tidak ada data rekomendasi warga yang ditemukan.
                       </TableCell>
                     </TableRow>
-                  ))}
+                  ) : (
+                    filteredData.map((item) => (
+                      <TableRow key={item.id}>
+                        <TableCell className="text-xs font-semibold text-foreground">
+                          {item.wargaName}
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono font-bold text-xs">{item.skorFinal.toFixed(1)}</span>
+                            <Progress value={item.skorFinal} className="w-20 h-2" />
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          {item.grade === "GRADE_A_LAYAK_MODAL" && (
+                            <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
+                              Grade A (Layak Modal)
+                            </Badge>
+                          )}
+                          {item.grade === "GRADE_B_PEMBINAAN" && (
+                            <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
+                              Grade B (Pembinaan)
+                            </Badge>
+                          )}
+                          {item.grade === "GRADE_C_AWAL" && (
+                            <Badge className="bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30 text-[10px]">
+                              Grade C (Awal)
+                            </Badge>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-xs font-semibold text-foreground">
+                          {item.plafonRekomendasi}
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          {item.status === "APPROVED" ? (
+                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-500 font-medium">
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              Disetujui BUMDes
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-[11px] text-amber-500 font-medium">
+                              <AlertCircle className="h-3.5 w-3.5" />
+                              Menunggu Persetujuan
+                            </span>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-xs text-right">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 text-xs gap-1 hover:bg-primary/10 hover:text-primary"
+                            onClick={() => {
+                              setSelectedItem(item);
+                              setSheetOpen(true);
+                            }}
+                          >
+                            <Sliders className="h-3.5 w-3.5" />
+                            <span>Inspeksi</span>
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
                 </TableBody>
               </Table>
             </div>

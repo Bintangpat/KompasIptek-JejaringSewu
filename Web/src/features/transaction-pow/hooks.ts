@@ -6,10 +6,13 @@ import { transactionApi } from "./api";
 import { SubmitSelfiePoWPayload, PoWVerificationResult, AuditTrailEntry } from "./types";
 import { UnifiedTransaction } from "@/types";
 
+const EMPTY_TXS: UnifiedTransaction[] = [];
+const EMPTY_AUDIT: AuditTrailEntry[] = [];
+
 export function useMyTransactions(params?: { type?: string; status?: string }) {
   return useApiQuery<UnifiedTransaction[]>("/transactions/me", {
     params,
-    fallbackData: [],
+    fallbackData: EMPTY_TXS,
   });
 }
 
@@ -18,7 +21,7 @@ export function usePekonTransactions(pekonId: string, limit = 20) {
     pekonId ? `/transactions/pekon/${pekonId}` : null,
     {
       params: { limit },
-      fallbackData: [],
+      fallbackData: EMPTY_TXS,
     }
   );
 }
@@ -26,7 +29,7 @@ export function usePekonTransactions(pekonId: string, limit = 20) {
 export function useAuditTrail(limit = 50) {
   return useApiQuery<AuditTrailEntry[]>("/transactions/audit-trail", {
     params: { limit },
-    fallbackData: [],
+    fallbackData: EMPTY_AUDIT,
   });
 }
 

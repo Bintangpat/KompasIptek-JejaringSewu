@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { Pekon, UserProfile, UserRole } from "@/types";
 import { MOCK_PEKON_LIST } from "@/lib/mock-data";
 import { setAccessToken, getAccessToken, api } from "@/lib/api-client";
+import { setSessionCookie, getSessionCookie, clearSessionCookie } from "@/lib/session";
 
 interface AuthContextType {
   user: UserProfile;
@@ -172,17 +173,50 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isLiveAuthenticated, setIsLiveAuthenticated] = useState<boolean>(false);
 
-  // Set default in-memory token for demo mode initial state
+  // Restore session from cookie on initial mount
   useEffect(() => {
-    setAccessToken("demo-jwt-token-active");
-    setToken("demo-jwt-token-active");
+    const saved = getSessionCookie();
+    if (saved && saved.role) {
+      setActiveRole(saved.role);
+      const profile = DEFAULT_PROFILES[saved.role] || DEFAULT_PROFILES.ADMIN_BUMDES;
+      setUser({
+        ...profile,
+        id: saved.userId || profile.id,
+        fullName: saved.fullName || profile.fullName,
+      });
+      if (saved.token) {
+        setAccessToken(saved.token);
+        setToken(saved.token);
+        setIsLiveAuthenticated(true);
+      }
+    } else {
+      // Default initial session cookie for dev/demo if not present
+      setAccessToken("demo-jwt-token-active");
+      setToken("demo-jwt-token-active");
+      setSessionCookie({
+        token: "demo-jwt-token-active",
+        role: "ADMIN_BUMDES",
+        userId: DEFAULT_PROFILES.ADMIN_BUMDES.id,
+        fullName: DEFAULT_PROFILES.ADMIN_BUMDES.fullName,
+        pekonId: DEFAULT_PEKON.id,
+      });
+    }
   }, []);
 
   const switchRole = useCallback((newRole: UserRole) => {
     setActiveRole(newRole);
     const profile = DEFAULT_PROFILES[newRole] || DEFAULT_PROFILES.ADMIN_BUMDES;
-    setUser({ ...profile, pekon: activePekon, pekonId: activePekon.id });
-  }, [activePekon]);
+    const updatedUser = { ...profile, pekon: activePekon, pekonId: activePekon.id };
+    setUser(updatedUser);
+    setSessionCookie({
+      token: token || "demo-jwt-token-active",
+      role: newRole,
+      userId: updatedUser.id,
+      fullName: updatedUser.fullName,
+      pekonId: activePekon.id,
+      phoneNumber: updatedUser.phoneNumber,
+    });
+  }, [activePekon, token]);
 
   const switchPekon = useCallback((pekonId: string) => {
     const found = MOCK_PEKON_LIST.find((p) => p.id === pekonId);
@@ -223,13 +257,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setAccessToken(response.accessToken);
         setToken(response.accessToken);
         setIsLiveAuthenticated(true);
+        const resolvedRole = response.user?.role || activeRole;
         if (response.user) {
           setUser(response.user);
-          setActiveRole(response.user.role);
+          setActiveRole(resolvedRole);
           if (response.user.pekon) {
             setActivePekon(response.user.pekon);
           }
         }
+        setSessionCookie({
+          token: response.accessToken,
+          role: resolvedRole,
+          userId: response.user?.id || "user-id",
+          fullName: response.user?.fullName || "Pengguna",
+          pekonId: response.user?.pekonId || activePekon.id,
+          phoneNumber: response.user?.phoneNumber || identifier,
+        });
         return response;
       }
       return response;
@@ -259,14 +302,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setAccessToken(response.accessToken);
         setToken(response.accessToken);
         setIsLiveAuthenticated(true);
+        const resolvedRole = response.user?.role || activeRole;
         if (response.user) {
           setUser(response.user);
-          setActiveRole(response.user.role);
+          setActiveRole(resolvedRole);
           if (response.user.pekon) {
             setActivePekon(response.user.pekon);
           }
-          return response.user;
         }
+        setSessionCookie({
+          token: response.accessToken,
+          role: resolvedRole,
+          userId: response.user?.id || "user-id",
+          fullName: response.user?.fullName || "Pengguna",
+          pekonId: response.user?.pekonId || activePekon.id,
+          phoneNumber: response.user?.phoneNumber || identifier,
+        });
+        return response.user || user;
       }
       return user;
     } catch (err) {
@@ -277,10 +329,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = () => {
+    clearSessionCookie();
     setAccessToken(null);
     setToken(null);
     setIsLiveAuthenticated(false);
-    switchRole("WARGA");
+    if (typeof window !== "undefined") {
+      window.location.href = "/login";
+    }
   };
 
   return (

@@ -16,6 +16,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   UserCheck,
   Scale,
@@ -34,9 +35,9 @@ import {
 
 export default function CitizenProfilePage() {
   const { user: authUser, activePekon } = useAuth();
-  const { data: profile } = useMyProfile();
-  const { data: wallet } = useMyWallet();
-  const { data: creditScoreData } = useMyCreditScore();
+  const { data: profile, isLoading: isLoadingProfile } = useMyProfile();
+  const { data: wallet, isLoading: isLoadingWallet } = useMyWallet();
+  const { data: creditScoreData, isLoading: isLoadingScore } = useMyCreditScore();
 
   const user = profile || authUser;
   const creditScore = Number(creditScoreData?.totalSkredit || creditScoreData?.score || 89.4);
@@ -81,10 +82,10 @@ export default function CitizenProfilePage() {
                 <span className="text-xs text-muted-foreground">{activePekon.namaPekon}</span>
               </div>
               <CardTitle className="text-lg font-bold text-foreground mt-1">
-                {user.fullName}
+                {isLoadingProfile ? <Skeleton className="h-6 w-48" /> : user.fullName}
               </CardTitle>
               <CardDescription className="text-xs text-muted-foreground">
-                No. HP: {user.phoneNumber} &bull; Peran: {user.role}
+                {isLoadingProfile ? <Skeleton className="h-4 w-64 mt-1" /> : `No. HP: ${user.phoneNumber} • Peran: ${user.role}`}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-0 space-y-2 text-xs">
@@ -118,7 +119,7 @@ export default function CitizenProfilePage() {
                   Saldo Kas Tunai
                 </span>
                 <div className="text-lg font-bold text-foreground font-mono mt-0.5">
-                  {formatRupiah(wallet?.cashBalance || user.wallet?.cashBalance)}
+                  {isLoadingWallet ? <Skeleton className="h-6 w-28 mt-0.5" /> : formatRupiah(wallet?.cashBalance || user.wallet?.cashBalance)}
                 </div>
               </div>
 
@@ -128,7 +129,7 @@ export default function CitizenProfilePage() {
                   Saldo Poin Kebaikan
                 </span>
                 <div className="text-lg font-bold text-amber-500 font-mono mt-0.5">
-                  {wallet?.pointsBalance || user.wallet?.pointsBalance || 0} Pts
+                  {isLoadingWallet ? <Skeleton className="h-6 w-20 mt-0.5" /> : `${wallet?.pointsBalance || user.wallet?.pointsBalance || 0} Pts`}
                 </div>
               </div>
             </CardContent>
@@ -158,8 +159,14 @@ export default function CitizenProfilePage() {
               <div className="space-y-1">
                 <span className="text-xs text-muted-foreground font-medium">Skor Total AHP-TOPSIS:</span>
                 <div className="text-4xl font-extrabold text-foreground font-mono flex items-baseline gap-2">
-                  <span>{creditScore.toFixed(1)}</span>
-                  <span className="text-sm font-semibold text-emerald-500">/ 100 Pts</span>
+                  {isLoadingScore ? (
+                    <Skeleton className="h-10 w-36" />
+                  ) : (
+                    <>
+                      <span>{creditScore.toFixed(1)}</span>
+                      <span className="text-sm font-semibold text-emerald-500">/ 100 Pts</span>
+                    </>
+                  )}
                 </div>
               </div>
               <div className="text-xs text-muted-foreground sm:max-w-xs space-y-1">
