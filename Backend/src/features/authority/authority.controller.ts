@@ -33,6 +33,12 @@ export class AuthorityController {
   }
 
   @Roles(Role.ADMIN_BAPPERIDA, Role.ADMIN_BUMDES, Role.SUPER_ADMIN)
+  @Get('bapperida/spk-radar')
+  async getSpkRadar() {
+    return this.authorityService.getSpkRadar();
+  }
+
+  @Roles(Role.ADMIN_BAPPERIDA, Role.ADMIN_BUMDES, Role.SUPER_ADMIN)
   @Patch('pekon/:id/coordinates')
   async updatePekonCoordinates(
     @Param('id', ParseUUIDPipe) pekonId: string,

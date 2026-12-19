@@ -255,4 +255,95 @@ export class AuthorityService {
       message: `Titik koordinat ${updated.namaPekon} berhasil diperbarui.`,
     };
   }
+
+  /**
+   * Data sampel pemohon untuk simulasi Radar Sensitivitas Bobot SPK AHP-TOPSIS BAPPERIDA.
+   * Mengambil snapshot skor kredit terbaru per warga dari PostgreSQL;
+   * jika belum ada snapshot transaksi, mengambil profil warga aktif beserta baseline inklusi.
+   */
+  async getSpkRadar() {
+    const snapshots = await this.prisma.creditScoreSnapshot.findMany({
+      orderBy: { calculatedAt: 'desc' },
+      take: 100,
+      include: {
+        user: {
+          select: {
+            id: true,
+            fullName: true,
+            role: true,
+            isDeleted: true,
+            pekon: { select: { namaPekon: true } },
+          },
+        },
+      },
+    });
+
+    const latestPerUser = new Map<
+      string,
+      {
+        userId: string;
+        name: string;
+        scores: {
+          jastip: number;
+          miniJob: number;
+          hasilBumi: number;
+          selfiePoW: number;
+          inklusi: number;
+        };
+      }
+    >();
+
+    for (const snap of snapshots) {
+      if (snap.user.isDeleted || latestPerUser.has(snap.userId)) continue;
+      latestPerUser.set(snap.userId, {
+        userId: snap.userId,
+        name: `${snap.user.fullName} (${snap.user.pekon?.namaPekon || snap.user.role})`,
+        scores: {
+          jastip: Number(snap.nJastipScore),
+          miniJob: Number(snap.nMinijobScore),
+          hasilBumi: Number(snap.nHasilbumiScore),
+          selfiePoW: Number(snap.vSelfieScore),
+          inklusi: Number(snap.iInklusiScore),
+        },
+      });
+      if (latestPerUser.size >= 20) break;
+    }
+
+    if (latestPerUser.size > 0) {
+      return Array.from(latestPerUser.values());
+    }
+
+    // Fallback deterministik dari tabel User aktif ketika belum ada CreditScoreSnapshot
+    const citizenUsers = await this.prisma.user.findMany({
+      where: {
+        isDeleted: false,
+        role: { in: [Role.WARGA, Role.PENGEPUL, Role.UMKM] },
+      },
+      take: 12,
+      orderBy: { createdAt: 'asc' },
+      include: {
+        pekon: { select: { namaPekon: true } },
+      },
+    });
+
+    return citizenUsers.map((u) => {
+      const hasInclusionFlag = u.vulnerabilityFlags.some(
+        (flag) => flag !== VulnerabilityStatus.NONE,
+      );
+      const inklusiScore = hasInclusionFlag ? 95 : 75;
+      const baseVerified = u.isNikVerified ? 80 : 65;
+
+      return {
+        userId: u.id,
+        name: `${u.fullName} (${u.pekon?.namaPekon || u.role})`,
+        scores: {
+          jastip: u.role === Role.PENGEPUL ? 88 : baseVerified,
+          miniJob: hasInclusionFlag ? 92 : baseVerified + 4,
+          hasilBumi: u.isTrustedCollector ? 90 : baseVerified + 2,
+          selfiePoW: u.isNikVerified ? 88 : 70,
+          inklusi: inklusiScore,
+        },
+      };
+    });
+  }
 }
