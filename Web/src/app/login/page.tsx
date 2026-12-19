@@ -95,7 +95,8 @@ export default function LoginPage() {
       navigateByRole(userRole);
     } catch (err: any) {
       toast.error("Gagal Masuk", {
-        description: err.message || "Nomor HP/Email atau kata sandi tidak cocok.",
+        description:
+          err.message || "Nomor HP/Email atau kata sandi tidak cocok.",
       });
     }
   };
@@ -103,7 +104,8 @@ export default function LoginPage() {
   const handleRequestOtp = async () => {
     if (!identifier) {
       toast.error("Nomor HP/Email Wajib Diisi", {
-        description: "Masukkan nomor WhatsApp atau email sebelum meminta kode OTP.",
+        description:
+          "Masukkan nomor WhatsApp atau email sebelum meminta kode OTP.",
       });
       return;
     }
@@ -201,7 +203,7 @@ export default function LoginPage() {
           </CardHeader>
 
           <CardContent>
-            <Tabs defaultValue="phone" className="w-full">
+            <Tabs defaultValue="phone" className="w-full flex flex-col">
               <TabsList className="grid w-full grid-cols-2 mb-4">
                 <TabsTrigger value="phone" className="text-xs gap-1.5">
                   <Phone className="h-3.5 w-3.5" />
@@ -280,7 +282,11 @@ export default function LoginPage() {
                     ) : (
                       <ArrowRight className="h-3.5 w-3.5" />
                     )}
-                    <span>{isLoggingIn ? "Memverifikasi Kredensial..." : "Masuk ke Sistem"}</span>
+                    <span>
+                      {isLoggingIn
+                        ? "Memverifikasi Kredensial..."
+                        : "Masuk ke Sistem"}
+                    </span>
                   </Button>
 
                   <Button
@@ -296,7 +302,11 @@ export default function LoginPage() {
                     ) : (
                       <Phone className="h-3.5 w-3.5" />
                     )}
-                    <span>{isSendingOtp ? "Mengirim OTP..." : "Kirim Kode OTP (WhatsApp/FCM)"}</span>
+                    <span>
+                      {isSendingOtp
+                        ? "Mengirim OTP..."
+                        : "Kirim Kode OTP (WhatsApp/FCM)"}
+                    </span>
                   </Button>
                 </div>
               </form>
@@ -315,13 +325,18 @@ export default function LoginPage() {
                 variant="outline"
                 size="sm"
                 className="justify-between h-9 text-xs border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-500 text-foreground"
-                onClick={() => handleQuickAccess("SUPER_ADMIN", "/super-admin/users")}
+                onClick={() =>
+                  handleQuickAccess("SUPER_ADMIN", "/super-admin/users")
+                }
               >
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-rose-500" />
                   <span>Portal Super Admin (Pemerintah Kabupaten)</span>
                 </div>
-                <Badge variant="outline" className="text-[10px] text-rose-500 border-rose-500/40">
+                <Badge
+                  variant="outline"
+                  className="text-[10px] text-rose-500 border-rose-500/40"
+                >
                   SUPER_ADMIN
                 </Badge>
               </Button>
@@ -330,13 +345,18 @@ export default function LoginPage() {
                 variant="outline"
                 size="sm"
                 className="justify-between h-9 text-xs border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-500 text-foreground"
-                onClick={() => handleQuickAccess("ADMIN_BUMDES", "/bumdes/overview")}
+                onClick={() =>
+                  handleQuickAccess("ADMIN_BUMDES", "/bumdes/overview")
+                }
               >
                 <div className="flex items-center gap-2">
                   <Building2 className="h-4 w-4 text-emerald-500" />
                   <span>Dashboard BUMDes Pekon</span>
                 </div>
-                <Badge variant="outline" className="text-[10px] text-emerald-500 border-emerald-500/40">
+                <Badge
+                  variant="outline"
+                  className="text-[10px] text-emerald-500 border-emerald-500/40"
+                >
                   ADMIN_BUMDES
                 </Badge>
               </Button>
@@ -345,13 +365,18 @@ export default function LoginPage() {
                 variant="outline"
                 size="sm"
                 className="justify-between h-9 text-xs border-cyan-500/40 hover:bg-cyan-500/10 hover:text-cyan-500 text-foreground"
-                onClick={() => handleQuickAccess("ADMIN_BAPPERIDA", "/bapperida/overview")}
+                onClick={() =>
+                  handleQuickAccess("ADMIN_BAPPERIDA", "/bapperida/overview")
+                }
               >
                 <div className="flex items-center gap-2">
                   <Compass className="h-4 w-4 text-cyan-500" />
                   <span>Analitik Daerah BAPPERIDA</span>
                 </div>
-                <Badge variant="outline" className="text-[10px] text-cyan-500 border-cyan-500/40">
+                <Badge
+                  variant="outline"
+                  className="text-[10px] text-cyan-500 border-cyan-500/40"
+                >
                   ADMIN_BAPPERIDA
                 </Badge>
               </Button>
@@ -366,7 +391,10 @@ export default function LoginPage() {
                   <Users className="h-4 w-4 text-amber-500" />
                   <span>Portal Warga & PWA Bursa</span>
                 </div>
-                <Badge variant="outline" className="text-[10px] text-amber-500 border-amber-500/40">
+                <Badge
+                  variant="outline"
+                  className="text-[10px] text-amber-500 border-amber-500/40"
+                >
                   WARGA
                 </Badge>
               </Button>
@@ -382,9 +410,12 @@ export default function LoginPage() {
             <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-primary/20 text-primary">
               <CheckCircle2 className="h-5 w-5" />
             </div>
-            <DialogTitle className="text-base font-bold">Verifikasi 6-Digit OTP</DialogTitle>
+            <DialogTitle className="text-base font-bold">
+              Verifikasi 6-Digit OTP
+            </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              Kode OTP simulasi telah dikirimkan ke nomor WhatsApp <b>{identifier}</b>
+              Kode OTP simulasi telah dikirimkan ke nomor WhatsApp{" "}
+              <b>{identifier}</b>
             </DialogDescription>
           </DialogHeader>
 
@@ -405,7 +436,12 @@ export default function LoginPage() {
           </div>
 
           <DialogFooter className="sm:justify-between gap-2">
-            <Button variant="ghost" size="sm" onClick={() => setOtpOpen(false)} className="text-xs">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setOtpOpen(false)}
+              className="text-xs"
+            >
               Batal
             </Button>
             <Button
@@ -414,8 +450,12 @@ export default function LoginPage() {
               onClick={handleVerifyOtp}
               className="text-xs gap-1.5"
             >
-              {isVerifyingOtp && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-              <span>{isVerifyingOtp ? "Memverifikasi..." : "Verifikasi & Masuk"}</span>
+              {isVerifyingOtp && (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              )}
+              <span>
+                {isVerifyingOtp ? "Memverifikasi..." : "Verifikasi & Masuk"}
+              </span>
             </Button>
           </DialogFooter>
         </DialogContent>
