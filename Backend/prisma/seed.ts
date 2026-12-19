@@ -1,8 +1,19 @@
 import { PrismaClient, Role, VulnerabilityStatus, Prisma } from '@prisma/client';
 import * as argon2 from 'argon2';
 import * as crypto from 'crypto';
+import * as fs from 'fs';
+import * as path from 'path';
 
 const prisma = new PrismaClient();
+
+interface PekonSeedRecord {
+  kodeKemendagri: string;
+  namaPekon: string;
+  kecamatan: string;
+  namaBumdes?: string | null;
+  latitude: number;
+  longitude: number;
+}
 
 const NIK_KEY = Buffer.from(
   process.env.NIK_ENCRYPTION_KEY ||
@@ -27,82 +38,21 @@ async function main() {
   console.log('--- SEEDING MASTER DATA JEJARING-SEWU (KABUPATEN PRINGSEWU) ---');
 
   // =========================================================================
-  // 1. SEED 9 MASTER PEKON KABUPATEN PRINGSEWU (STANDALONE WILAYAH)
+  // 1. SEED MASTER PEKON KABUPATEN PRINGSEWU (FROM KEMENDAGRI 18.10 DATASET)
   // =========================================================================
-  const pekonList = [
-    {
-      kodeKemendagri: '18.10.02.2001',
-      namaPekon: 'Pekon Pagelaran',
-      kecamatan: 'Pagelaran',
-      namaBumdes: 'BUMDes Mandiri Sejahtera Pagelaran',
-      latitude: new Prisma.Decimal(-5.3421),
-      longitude: new Prisma.Decimal(104.9452),
-    },
-    {
-      kodeKemendagri: '18.10.01.1001',
-      namaPekon: 'Pringsewu Barat',
-      kecamatan: 'Pringsewu',
-      namaBumdes: 'BUMDes Karya Bersama Barat',
-      latitude: new Prisma.Decimal(-5.3587),
-      longitude: new Prisma.Decimal(104.9741),
-    },
-    {
-      kodeKemendagri: '18.10.03.2001',
-      namaPekon: 'Pekon Gading Rejo',
-      kecamatan: 'Gading Rejo',
-      namaBumdes: 'BUMDes Berkah Gading Rejo',
-      latitude: new Prisma.Decimal(-5.3612),
-      longitude: new Prisma.Decimal(105.0234),
-    },
-    {
-      kodeKemendagri: '18.10.04.2001',
-      namaPekon: 'Pekon Sukoharjo',
-      kecamatan: 'Sukoharjo',
-      namaBumdes: 'BUMDes Sukoharjo Maju',
-      latitude: new Prisma.Decimal(-5.2981),
-      longitude: new Prisma.Decimal(104.9912),
-    },
-    {
-      kodeKemendagri: '18.10.05.2001',
-      namaPekon: 'Pekon Ambarawa',
-      kecamatan: 'Ambarawa',
-      namaBumdes: 'BUMDes Makmur Ambarawa',
-      latitude: new Prisma.Decimal(-5.4123),
-      longitude: new Prisma.Decimal(104.9621),
-    },
-    {
-      kodeKemendagri: '18.10.06.2001',
-      namaPekon: 'Pekon Adiluwih',
-      kecamatan: 'Adiluwih',
-      namaBumdes: 'BUMDes Adiluwih Mandiri',
-      latitude: new Prisma.Decimal(-5.2534),
-      longitude: new Prisma.Decimal(105.0412),
-    },
-    {
-      kodeKemendagri: '18.10.07.2001',
-      namaPekon: 'Pekon Banyumas',
-      kecamatan: 'Banyumas',
-      namaBumdes: 'BUMDes Sumber Rejeki Banyumas',
-      latitude: new Prisma.Decimal(-5.3125),
-      longitude: new Prisma.Decimal(104.9123),
-    },
-    {
-      kodeKemendagri: '18.10.08.2001',
-      namaPekon: 'Pekon Pardasuka',
-      kecamatan: 'Pardasuka',
-      namaBumdes: 'BUMDes Harapan Bersama Pardasuka',
-      latitude: new Prisma.Decimal(-5.4412),
-      longitude: new Prisma.Decimal(104.9812),
-    },
-    {
-      kodeKemendagri: '18.10.09.2001',
-      namaPekon: 'Pekon Pagelaran Utara',
-      kecamatan: 'Pagelaran Utara',
-      namaBumdes: 'BUMDes Rimba Makmur Pagelaran Utara',
-      latitude: new Prisma.Decimal(-5.2812),
-      longitude: new Prisma.Decimal(104.9212),
-    },
-  ];
+  const pekonDataPath = path.join(__dirname, 'data', 'pringsewu-pekon.json');
+  const rawPekonRecords: PekonSeedRecord[] = JSON.parse(
+    fs.readFileSync(pekonDataPath, 'utf-8'),
+  );
+
+  const pekonList = rawPekonRecords.map((item) => ({
+    kodeKemendagri: item.kodeKemendagri,
+    namaPekon: item.namaPekon,
+    kecamatan: item.kecamatan,
+    namaBumdes: item.namaBumdes ?? null,
+    latitude: new Prisma.Decimal(item.latitude),
+    longitude: new Prisma.Decimal(item.longitude),
+  }));
 
   const pekonMap: Record<string, string> = {};
   for (const pekon of pekonList) {

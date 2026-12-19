@@ -1,12 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useState, useCallback } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
-import { PekonMap } from "@/components/map/pekon-map";
+import { PekonMap, type PekonMapItem } from "@/components/map/pekon-map";
 import { PekonComparisonBarChart } from "@/components/charts/pekon-comparison-bar-chart";
 import { MOCK_PEKON_LIST } from "@/lib/mock-data";
 import { useApiQuery } from "@/hooks/use-api-query";
+import { api } from "@/lib/api-client";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Card,
@@ -34,19 +36,61 @@ import {
   FileSearch,
 } from "lucide-react";
 
+type RegionalPekonOverview = PekonMapItem & {
+  totalTransactionVolume?: number;
+};
+
 export default function BapperidaOverviewPage() {
-  const { data: pekonListRaw, isLoading } = useApiQuery<typeof MOCK_PEKON_LIST>(
+  const [selectedPekonId, setSelectedPekonId] = useState<string | null>(null);
+
+  const {
+    data: pekonListRaw,
+    isLoading,
+    refetch,
+    setData,
+  } = useApiQuery<RegionalPekonOverview[]>(
     "/authority/bapperida/regional-overview",
     {
       fallbackData: MOCK_PEKON_LIST,
     }
   );
 
-  const pekonList = Array.isArray(pekonListRaw) ? pekonListRaw : MOCK_PEKON_LIST;
+  const pekonList: RegionalPekonOverview[] = Array.isArray(pekonListRaw)
+    ? pekonListRaw
+    : MOCK_PEKON_LIST;
 
   const totalWargaKabupaten = pekonList.reduce((a, b) => a + (b.totalWarga || 0), 0);
   const totalLoansKabupaten = pekonList.reduce((a, b) => a + (b.totalLoansApproved || 0), 0);
   const totalStuntingKabupaten = pekonList.reduce((a, b) => a + (b.stuntingRiskCount || 0), 0);
+  const totalTxVolume = pekonList.reduce(
+    (a, b) => a + (b.totalTransactionVolume || 0),
+    0
+  );
+
+  const handleUpdateCoordinates = useCallback(
+    async (pekonId: string, latitude: number, longitude: number) => {
+      try {
+        await api.patch(`/authority/pekon/${pekonId}/coordinates`, {
+          latitude,
+          longitude,
+        });
+        setData((prev) =>
+          Array.isArray(prev)
+            ? prev.map((p) =>
+                p.id === pekonId ? { ...p, latitude, longitude } : p
+              )
+            : prev
+        );
+        toast.success("Titik koordinat Balai Pekon berhasil diperbarui.");
+        await refetch();
+      } catch (err: any) {
+        toast.error(
+          err?.message || "Gagal memperbarui titik koordinat pekon."
+        );
+      }
+    },
+    [refetch, setData]
+  );
 
   return (
     <DashboardLayout>
@@ -61,7 +105,7 @@ export default function BapperidaOverviewPage() {
               </Badge>
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Pemantauan makro sirkulasi ekonomi, inklusi sosial, dan intervensi stunting lintas 9 Pekon.
+              Pemantauan makro sirkulasi ekonomi, inklusi sosial, dan intervensi stunting lintas {pekonList.length} Pekon Kabupaten Pringsewu.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -97,7 +141,9 @@ export default function BapperidaOverviewPage() {
                   <TrendingUp className="h-4 w-4 text-cyan-500" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold tracking-tight text-foreground">Rp 236.700.000</div>
+                  <div className="text-2xl font-bold tracking-tight text-foreground">
+                    Rp {(totalTxVolume > 0 ? totalTxVolume : 236700000).toLocaleString("id-ID")}
+                  </div>
                   <span className="text-[11px] text-emerald-500 font-medium">+18.5% Pertumbuhan Sirkular</span>
                 </CardContent>
               </Card>
@@ -111,7 +157,7 @@ export default function BapperidaOverviewPage() {
                   <div className="text-2xl font-bold tracking-tight text-foreground">
                     {totalWargaKabupaten.toLocaleString("id-ID")} Jiwa
                   </div>
-                  <span className="text-[11px] text-muted-foreground">Tersebar di {pekonList.length} Pekon Pilot</span>
+                  <span className="text-[11px] text-muted-foreground">Tersebar di {pekonList.length} Pekon Terpetakan</span>
                 </CardContent>
               </Card>
 
@@ -149,24 +195,33 @@ export default function BapperidaOverviewPage() {
                   <MapPin className="h-4 w-4 text-cyan-500" />
                   Peta Sebaran Ekonomi Pekon (Kabupaten Pringsewu)
                 </span>
-                <Badge variant="outline" className="text-[10px]">Interaktif</Badge>
+                <Badge variant="outline" className="text-[10px]">Interaktif • Hybrid Pinpoint</Badge>
               </CardTitle>
               <CardDescription className="text-xs">
-                Radius lingkaran menunjukkan intensitas transaksi dan permodalan
+                Klik baris tabel atau marker untuk fokus ke Pekon; gunakan tombol Koreksi Titik untuk presisi Balai Pekon
               </CardDescription>
             </CardHeader>
             <CardContent>
               {isLoading ? (
-                <Skeleton className="h-[280px] w-full rounded-xl" />
+                <Skeleton className="h-[320px] w-full rounded-xl" />
               ) : (
-                <PekonMap showHeatmap={true} className="h-[280px] w-full rounded-xl overflow-hidden border border-border/60" />
+                <PekonMap
+                  pekonList={pekonList}
+                  selectedPekonId={selectedPekonId}
+                  onSelectPekon={setSelectedPekonId}
+                  mode="economy"
+                  showHeatmap={true}
+                  editable={true}
+                  onUpdateCoordinates={handleUpdateCoordinates}
+                  className="h-[320px] w-full rounded-xl overflow-hidden border border-border/60"
+                />
               )}
             </CardContent>
           </Card>
 
           {isLoading ? (
             <Card className="border-border/60 bg-card/60 p-6">
-              <Skeleton className="h-[280px] w-full rounded-xl" />
+              <Skeleton className="h-[320px] w-full rounded-xl" />
             </Card>
           ) : (
             <PekonComparisonBarChart
@@ -180,10 +235,10 @@ export default function BapperidaOverviewPage() {
         <Card className="border-border/60 bg-card/60">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-semibold">
-              Matriks Kinerja Multi-Pekon Pilot Project
+              Matriks Kinerja Multi-Pekon Kabupaten Pringsewu
             </CardTitle>
             <CardDescription className="text-xs">
-              Agregasi performa BUMDes, skor rata-rata AHP-TOPSIS, dan penanganan kerentanan stunting
+              Klik salah satu baris pekon untuk menyorot lokasi titiknya di peta geospasial
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -216,25 +271,43 @@ export default function BapperidaOverviewPage() {
                       </TableCell>
                     </TableRow>
                   ) : (
-                    pekonList.map((pekon) => (
-                      <TableRow key={pekon.id}>
-                        <TableCell className="text-xs font-semibold text-foreground">{pekon.namaPekon}</TableCell>
-                        <TableCell className="text-xs text-muted-foreground">{pekon.kecamatan}</TableCell>
-                        <TableCell className="text-xs font-medium">{pekon.namaBumdes}</TableCell>
-                        <TableCell className="text-xs font-mono">{pekon.totalWarga?.toLocaleString("id-ID") || 0}</TableCell>
-                        <TableCell className="text-xs">
-                          <Badge variant="outline" className="text-[10px] text-primary border-primary/30">
-                            {Number(pekon.avgCreditScore || 0).toFixed(1)} Pts
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-xs font-semibold text-emerald-500 font-mono">
-                          {pekon.totalLoansApproved || 0} Warga
-                        </TableCell>
-                        <TableCell className="text-xs text-right font-mono text-rose-500">
-                          {pekon.stuntingRiskCount || 0} Balita
-                        </TableCell>
-                      </TableRow>
-                    ))
+                    pekonList.map((pekon) => {
+                      const isSelected = selectedPekonId === pekon.id;
+                      return (
+                        <TableRow
+                          key={pekon.id}
+                          onClick={() => setSelectedPekonId(pekon.id)}
+                          className={`cursor-pointer transition-colors ${
+                            isSelected ? "bg-emerald-500/10 hover:bg-emerald-500/15" : "hover:bg-muted/50"
+                          }`}
+                        >
+                          <TableCell className="text-xs font-semibold text-foreground">
+                            <div className="flex items-center gap-1.5">
+                              <MapPin
+                                className={`h-3.5 w-3.5 shrink-0 ${
+                                  isSelected ? "text-emerald-500" : "text-muted-foreground"
+                                }`}
+                              />
+                              <span>{pekon.namaPekon}</span>
+                            </div>
+                          </TableCell>
+                          <TableCell className="text-xs text-muted-foreground">{pekon.kecamatan}</TableCell>
+                          <TableCell className="text-xs font-medium">{pekon.namaBumdes || "-"}</TableCell>
+                          <TableCell className="text-xs font-mono">{pekon.totalWarga?.toLocaleString("id-ID") || 0}</TableCell>
+                          <TableCell className="text-xs">
+                            <Badge variant="outline" className="text-[10px] text-primary border-primary/30">
+                              {Number(pekon.avgCreditScore || 0).toFixed(1)} Pts
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="text-xs font-semibold text-emerald-500 font-mono">
+                            {pekon.totalLoansApproved || 0} Warga
+                          </TableCell>
+                          <TableCell className="text-xs text-right font-mono text-rose-500">
+                            {pekon.stuntingRiskCount || 0} Balita
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })
                   )}
                 </TableBody>
               </Table>

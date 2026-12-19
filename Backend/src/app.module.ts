@@ -16,6 +16,7 @@ import { TransactionPowModule } from './features/transaction-pow/transaction-pow
 import { CreditScoringModule } from './features/credit-scoring/credit-scoring.module';
 import { NutritionStuntingModule } from './features/nutrition-stunting/nutrition-stunting.module';
 import { NotificationsModule } from './features/notifications/notifications.module';
+import { AuthorityModule } from './features/authority/authority.module';
 
 @Module({
   imports: [
@@ -60,6 +61,7 @@ import { NotificationsModule } from './features/notifications/notifications.modu
     CreditScoringModule,
     NutritionStuntingModule,
     NotificationsModule,
+    AuthorityModule,
   ],
   providers: [
     {

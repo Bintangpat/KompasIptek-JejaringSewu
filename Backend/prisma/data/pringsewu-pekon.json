@@ -1,0 +1,74 @@
+[
+  {
+    "kodeKemendagri": "18.10.02.2001",
+    "namaPekon": "Pekon Pagelaran",
+    "kecamatan": "Pagelaran",
+    "namaBumdes": "BUMDes Mandiri Sejahtera Pagelaran",
+    "latitude": -5.3421,
+    "longitude": 104.9452
+  },
+  {
+    "kodeKemendagri": "18.10.01.1001",
+    "namaPekon": "Pringsewu Barat",
+    "kecamatan": "Pringsewu",
+    "namaBumdes": "BUMDes Karya Bersama Barat",
+    "latitude": -5.3587,
+    "longitude": 104.9741
+  },
+  {
+    "kodeKemendagri": "18.10.03.2001",
+    "namaPekon": "Pekon Gading Rejo",
+    "kecamatan": "Gading Rejo",
+    "namaBumdes": "BUMDes Berkah Gading Rejo",
+    "latitude": -5.3612,
+    "longitude": 105.0234
+  },
+  {
+    "kodeKemendagri": "18.10.04.2001",
+    "namaPekon": "Pekon Sukoharjo",
+    "kecamatan": "Sukoharjo",
+    "namaBumdes": "BUMDes Sukoharjo Maju",
+    "latitude": -5.2981,
+    "longitude": 104.9912
+  },
+  {
+    "kodeKemendagri": "18.10.05.2001",
+    "namaPekon": "Pekon Ambarawa",
+    "kecamatan": "Ambarawa",
+    "namaBumdes": "BUMDes Makmur Ambarawa",
+    "latitude": -5.4123,
+    "longitude": 104.9621
+  },
+  {
+    "kodeKemendagri": "18.10.06.2001",
+    "namaPekon": "Pekon Adiluwih",
+    "kecamatan": "Adiluwih",
+    "namaBumdes": "BUMDes Adiluwih Mandiri",
+    "latitude": -5.2534,
+    "longitude": 105.0412
+  },
+  {
+    "kodeKemendagri": "18.10.07.2001",
+    "namaPekon": "Pekon Banyumas",
+    "kecamatan": "Banyumas",
+    "namaBumdes": "BUMDes Sumber Rejeki Banyumas",
+    "latitude": -5.3125,
+    "longitude": 104.9123
+  },
+  {
+    "kodeKemendagri": "18.10.08.2001",
+    "namaPekon": "Pekon Pardasuka",
+    "kecamatan": "Pardasuka",
+    "namaBumdes": "BUMDes Harapan Bersama Pardasuka",
+    "latitude": -5.4412,
+    "longitude": 104.9812
+  },
+  {
+    "kodeKemendagri": "18.10.09.2001",
+    "namaPekon": "Pekon Pagelaran Utara",
+    "kecamatan": "Pagelaran Utara",
+    "namaBumdes": "BUMDes Rimba Makmur Pagelaran Utara",
+    "latitude": -5.2812,
+    "longitude": 104.9212
+  }
+]

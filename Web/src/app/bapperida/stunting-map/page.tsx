@@ -1,9 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useState, useMemo, useCallback } from "react";
+import { toast } from "sonner";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
-import { PekonMap } from "@/components/map/pekon-map";
+import { PekonMap, type PekonMapItem } from "@/components/map/pekon-map";
+import { MOCK_PEKON_LIST } from "@/lib/mock-data";
 import { useApiQuery } from "@/hooks/use-api-query";
+import { api } from "@/lib/api-client";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Card,
@@ -25,30 +28,113 @@ import {
 import { MapPin } from "lucide-react";
 
 interface StuntingMetricItem {
+  id?: string;
+  kodeKemendagri?: string;
   pekon: string;
+  namaPekon?: string;
+  kecamatan?: string;
+  namaBumdes?: string | null;
+  latitude?: number;
+  longitude?: number;
   balitaSasaran: number;
   paketTersalurkan: number;
   persentaseSelesai: number;
   status: "TERKENDALI" | "PERLU_INTERVENSI_LEBIH";
 }
 
-const FALLBACK_STUNTING_DATA: StuntingMetricItem[] = [
-  { pekon: "Pagelaran", balitaSasaran: 14, paketTersalurkan: 45, persentaseSelesai: 88, status: "TERKENDALI" },
-  { pekon: "Pringsewu Barat", balitaSasaran: 8, paketTersalurkan: 30, persentaseSelesai: 95, status: "TERKENDALI" },
-  { pekon: "Gading Rejo", balitaSasaran: 19, paketTersalurkan: 38, persentaseSelesai: 68, status: "PERLU_INTERVENSI_LEBIH" },
-  { pekon: "Sukoharjo", balitaSasaran: 11, paketTersalurkan: 28, persentaseSelesai: 82, status: "TERKENDALI" },
-  { pekon: "Ambarawa", balitaSasaran: 6, paketTersalurkan: 22, persentaseSelesai: 96, status: "TERKENDALI" },
-];
+const FALLBACK_STUNTING_DATA: StuntingMetricItem[] = MOCK_PEKON_LIST.map((p, idx) => {
+  const paket = Math.max(18, (p.stuntingRiskCount || 8) * 2 + (idx % 3 === 2 ? -6 : 8));
+  const pct = Math.min(
+    100,
+    Math.round((paket / Math.max((p.stuntingRiskCount || 1) * 2.4, 1)) * 100)
+  );
+  return {
+    id: p.id,
+    kodeKemendagri: p.kodeKemendagri,
+    pekon: p.namaPekon,
+    namaPekon: p.namaPekon,
+    kecamatan: p.kecamatan,
+    namaBumdes: p.namaBumdes,
+    latitude: p.latitude,
+    longitude: p.longitude,
+    balitaSasaran: p.stuntingRiskCount,
+    paketTersalurkan: paket,
+    persentaseSelesai: pct,
+    status: pct >= 75 ? "TERKENDALI" : "PERLU_INTERVENSI_LEBIH",
+  };
+});
 
 export default function StuntingMapPage() {
-  const { data: rawData, isLoading } = useApiQuery<StuntingMetricItem[]>(
-    "/authority/bapperida/stunting-map",
-    {
-      fallbackData: FALLBACK_STUNTING_DATA,
-    }
-  );
+  const [selectedPekonId, setSelectedPekonId] = useState<string | null>(null);
+
+  const {
+    data: rawData,
+    isLoading,
+    refetch,
+    setData,
+  } = useApiQuery<StuntingMetricItem[]>("/authority/bapperida/stunting-map", {
+    fallbackData: FALLBACK_STUNTING_DATA,
+  });
 
   const stuntingData = Array.isArray(rawData) ? rawData : FALLBACK_STUNTING_DATA;
+
+  // Konversi data stunting ke format PekonMapItem (mencocokkan koordinat fallback bila belum tersedia)
+  const mapPekonList = useMemo<PekonMapItem[]>(() => {
+    return stuntingData
+      .map((item, idx) => {
+        const fallbackRef = MOCK_PEKON_LIST.find(
+          (m) =>
+            (item.id && m.id === item.id) ||
+            m.namaPekon.toLowerCase().includes(item.pekon.toLowerCase()) ||
+            item.pekon.toLowerCase().includes(m.kecamatan.toLowerCase())
+        );
+
+        const lat = item.latitude ?? fallbackRef?.latitude;
+        const lng = item.longitude ?? fallbackRef?.longitude;
+        if (lat === undefined || lng === undefined) return null;
+
+        return {
+          id: item.id || fallbackRef?.id || `stunting-${idx}`,
+          kodeKemendagri: item.kodeKemendagri || fallbackRef?.kodeKemendagri,
+          namaPekon: item.namaPekon || item.pekon,
+          kecamatan: item.kecamatan || fallbackRef?.kecamatan || "Pringsewu",
+          namaBumdes: item.namaBumdes ?? fallbackRef?.namaBumdes,
+          latitude: lat,
+          longitude: lng,
+          stuntingRiskCount: item.balitaSasaran,
+          balitaSasaran: item.balitaSasaran,
+          paketTersalurkan: item.paketTersalurkan,
+          persentaseSelesai: item.persentaseSelesai,
+          status: item.status,
+        } as PekonMapItem;
+      })
+      .filter((x): x is PekonMapItem => x !== null);
+  }, [stuntingData]);
+
+  const handleUpdateCoordinates = useCallback(
+    async (pekonId: string, latitude: number, longitude: number) => {
+      try {
+        await api.patch(`/authority/pekon/${pekonId}/coordinates`, {
+          latitude,
+          longitude,
+        });
+        setData((prev) =>
+          Array.isArray(prev)
+            ? prev.map((item) =>
+                item.id === pekonId ? { ...item, latitude, longitude } : item
+              )
+            : prev
+        );
+        toast.success("Titik koordinat Posko Nutrisi Pekon berhasil diperbarui.");
+        await refetch();
+      } catch (err: any) {
+        toast.error(
+          err?.message || "Gagal memperbarui titik koordinat pekon."
+        );
+      }
+    },
+    [refetch, setData]
+  );
 
   return (
     <DashboardLayout>
@@ -81,14 +167,23 @@ export default function StuntingMapPage() {
               </Badge>
             </CardTitle>
             <CardDescription className="text-xs">
-              Radius lingkaran merah/cyan menunjukkan tingkat intervensi paket nutrisi per Pekon
+              Radius lingkaran merah/hijau menunjukkan tingkat kerentanan & capaian intervensi paket nutrisi per Pekon
             </CardDescription>
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <Skeleton className="h-[360px] w-full rounded-xl" />
+              <Skeleton className="h-[380px] w-full rounded-xl" />
             ) : (
-              <PekonMap showHeatmap={true} className="h-[360px] w-full rounded-xl overflow-hidden border border-border/60" />
+              <PekonMap
+                pekonList={mapPekonList}
+                selectedPekonId={selectedPekonId}
+                onSelectPekon={setSelectedPekonId}
+                mode="stunting"
+                showHeatmap={true}
+                editable={true}
+                onUpdateCoordinates={handleUpdateCoordinates}
+                className="h-[380px] w-full rounded-xl overflow-hidden border border-border/60"
+              />
             )}
           </CardContent>
         </Card>
@@ -99,6 +194,9 @@ export default function StuntingMapPage() {
             <CardTitle className="text-sm font-semibold">
               Matriks Capaian Intervensi Stunting per Pekon
             </CardTitle>
+            <CardDescription className="text-xs">
+              Klik salah satu baris untuk menyorot posisi pekon pada peta di atas
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
@@ -128,32 +226,51 @@ export default function StuntingMapPage() {
                       </TableCell>
                     </TableRow>
                   ) : (
-                    stuntingData.map((item) => (
-                      <TableRow key={item.pekon}>
-                        <TableCell className="text-xs font-semibold text-foreground">{item.pekon}</TableCell>
-                        <TableCell className="text-xs font-mono text-rose-500 font-medium">
-                          {item.balitaSasaran} Balita
-                        </TableCell>
-                        <TableCell className="text-xs font-mono">{item.paketTersalurkan} Paket Gizi</TableCell>
-                        <TableCell className="text-xs">
-                          <div className="flex items-center gap-2">
-                            <Progress value={item.persentaseSelesai} className="w-24 h-2" />
-                            <span className="text-[11px] font-mono">{item.persentaseSelesai}%</span>
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-xs text-right">
-                          {item.status === "TERKENDALI" ? (
-                            <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
-                              Terkendali Baik
-                            </Badge>
-                          ) : (
-                            <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
-                              Prioritas Tambah Stok
-                            </Badge>
-                          )}
-                        </TableCell>
-                      </TableRow>
-                    ))
+                    stuntingData.map((item, idx) => {
+                      const rowId = item.id || mapPekonList[idx]?.id || item.pekon;
+                      const isSelected = selectedPekonId === rowId;
+                      return (
+                        <TableRow
+                          key={rowId}
+                          onClick={() => setSelectedPekonId(rowId)}
+                          className={`cursor-pointer transition-colors ${
+                            isSelected ? "bg-rose-500/10 hover:bg-rose-500/15" : "hover:bg-muted/50"
+                          }`}
+                        >
+                          <TableCell className="text-xs font-semibold text-foreground">
+                            <div className="flex items-center gap-1.5">
+                              <MapPin
+                                className={`h-3.5 w-3.5 shrink-0 ${
+                                  isSelected ? "text-rose-500" : "text-muted-foreground"
+                                }`}
+                              />
+                              <span>{item.pekon}</span>
+                            </div>
+                          </TableCell>
+                          <TableCell className="text-xs font-mono text-rose-500 font-medium">
+                            {item.balitaSasaran} Balita
+                          </TableCell>
+                          <TableCell className="text-xs font-mono">{item.paketTersalurkan} Paket Gizi</TableCell>
+                          <TableCell className="text-xs">
+                            <div className="flex items-center gap-2">
+                              <Progress value={item.persentaseSelesai} className="w-24 h-2" />
+                              <span className="text-[11px] font-mono">{item.persentaseSelesai}%</span>
+                            </div>
+                          </TableCell>
+                          <TableCell className="text-xs text-right">
+                            {item.status === "TERKENDALI" ? (
+                              <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
+                                Terkendali Baik
+                              </Badge>
+                            ) : (
+                              <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
+                                Prioritas Tambah Stok
+                              </Badge>
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })
                   )}
                 </TableBody>
               </Table>
