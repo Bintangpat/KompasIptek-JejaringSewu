@@ -387,7 +387,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           user={{
             name: user.fullName,
             email: user.email || user.phoneNumber,
-            avatar: "/avatars/user-avatar.png",
+            avatar: "",
           }}
         />
       </SidebarFooter>

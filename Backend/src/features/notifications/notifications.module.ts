@@ -7,6 +7,8 @@ import { FcmProvider } from './providers/fcm.provider';
 import { ResendProvider } from './providers/resend.provider';
 import { PrismaModule } from '../../core/database/prisma.module';
 
+const isServerless = Boolean(process.env.VERCEL);
+
 @Module({
   imports: [
     PrismaModule,
@@ -15,7 +17,9 @@ import { PrismaModule } from '../../core/database/prisma.module';
       name: 'outbox',
     }),
   ],
-  providers: [NotificationsService, OutboxProcessor, FcmProvider, ResendProvider],
+  providers: isServerless
+    ? [NotificationsService, FcmProvider, ResendProvider]
+    : [NotificationsService, OutboxProcessor, FcmProvider, ResendProvider],
   exports: [NotificationsService, FcmProvider, ResendProvider],
 })
 export class NotificationsModule {}

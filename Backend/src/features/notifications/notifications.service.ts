@@ -10,7 +10,11 @@ export class NotificationsService {
   constructor(
     private readonly prisma: PrismaService,
     @InjectQueue('outbox') private readonly outboxQueue: Queue,
-  ) {}
+  ) {
+    this.outboxQueue.on('error', (err) => {
+      this.logger.warn(`[BullMQ outbox] Redis queue warning: ${err.message}`);
+    });
+  }
 
   // Pindai & antrekan event pending ke BullMQ worker
   async queuePendingOutboxEvents() {

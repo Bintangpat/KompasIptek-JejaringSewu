@@ -35,13 +35,44 @@ import { AuthorityModule } from './features/authority/authority.module';
     // 3. BullMQ Asynchronous Processing
     BullModule.forRootAsync({
       imports: [ConfigModule],
-      useFactory: async (configService: ConfigService) => ({
-        connection: {
-          host: configService.get<string>('REDIS_HOST', 'localhost'),
-          port: configService.get<number>('REDIS_PORT', 6379),
-          password: configService.get<string>('REDIS_PASSWORD') || undefined,
-        },
-      }),
+      useFactory: async (configService: ConfigService) => {
+        const redisUrl = configService.get<string>('REDIS_URL');
+        if (redisUrl) {
+          const parsed = new URL(redisUrl);
+          return {
+            connection: {
+              host: parsed.hostname,
+              port: Number(parsed.port || 6379),
+              password: parsed.password || undefined,
+              ...(parsed.protocol === 'rediss:' ? { tls: {} } : {}),
+              lazyConnect: true,
+              maxRetriesPerRequest: null,
+              enableOfflineQueue: false,
+            },
+          };
+        }
+
+        const host = configService.get<string>('REDIS_HOST', 'localhost');
+        const port = Number(configService.get<number>('REDIS_PORT', 6379));
+        const password =
+          configService.get<string>('REDIS_PASSWORD') || undefined;
+        const useTls =
+          configService.get<string>('REDIS_TLS') === 'true' ||
+          host.includes('upstash.io') ||
+          host.includes('redns.redis-cloud.com');
+
+        return {
+          connection: {
+            host,
+            port,
+            password,
+            ...(useTls ? { tls: {} } : {}),
+            lazyConnect: true,
+            maxRetriesPerRequest: null,
+            enableOfflineQueue: false,
+          },
+        };
+      },
       inject: [ConfigService],
     }),
 

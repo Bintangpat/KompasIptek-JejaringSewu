@@ -26,10 +26,11 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   private setRefreshTokenCookie(res: Response, refreshToken: string) {
+    const isProd = process.env.NODE_ENV === 'production';
     res.cookie('jejaring_pringsewu', refreshToken, {
       httpOnly: true, // Anti-XSS
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'none',
+      secure: isProd,
+      sameSite: isProd ? 'none' : 'lax',
       path: '/api/v1/auth',
       maxAge: 30 * 24 * 60 * 60 * 1000, // 30 Hari
     })

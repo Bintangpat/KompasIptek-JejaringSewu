@@ -9,30 +9,37 @@ import { TransformInterceptor } from './core/interceptors/transform.interceptor'
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // 1. Strict Security Headers
-  app.use(helmet());
+  // 1. Strict Security Headers (izinkan cross-origin untuk frontend domain terpisah)
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    }),
+  );
 
   // 2. Cookie Parser
   app.use(cookieParser(process.env.COOKIE_SECRET));
 
-  // 3. Strict CORS
+  // 3. Strict CORS (otomatis trim spasi & hapus trailing slash)
   const allowedOrigins = process.env.ALLOWED_ORIGINS
     ? process.env.ALLOWED_ORIGINS.split(',')
+        .map((o) => o.trim().replace(/\/+$/, ''))
+        .filter(Boolean)
     : ['http://localhost:3000', 'http://localhost:8081'];
 
   app.enableCors({
     origin: (origin, callback) => {
+      const normalizedOrigin = origin ? origin.replace(/\/+$/, '') : '';
       if (
         !origin ||
-        allowedOrigins.includes(origin) ||
+        allowedOrigins.includes(normalizedOrigin) ||
         (process.env.NODE_ENV !== 'production' &&
-          (origin.startsWith('exp://') ||
-            origin.startsWith('http://192.168.') ||
-            origin.startsWith('http://localhost:')))
+          (normalizedOrigin.startsWith('exp://') ||
+            normalizedOrigin.startsWith('http://192.168.') ||
+            normalizedOrigin.startsWith('http://localhost:')))
       ) {
         callback(null, true);
       } else {
-        callback(new Error('Blocked by CORS Policy: Untrusted Origin'));
+        callback(new Error(`Blocked by CORS Policy: Untrusted Origin (${origin})`));
       }
     },
     credentials: true,
@@ -43,7 +50,9 @@ async function bootstrap() {
       'X-Idempotency-Key',
       'X-Image-Hash',
       'X-Device-Id',
+      'X-Client-Platform',
     ],
+    optionsSuccessStatus: 204,
   });
 
   // 4. Global API Prefix
